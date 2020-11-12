@@ -101,7 +101,7 @@ Like the Array compilers, these work by continously adding to the current to str
  *
  * @param string $initial
  * @return callable
- * @throws TypeError If not string.
+ * @throws TypeError If not string or null passed.
  * @annoation : ( string ) -> ( string )|string
  */
 function stringCompiler(string $initial = ''): callable
