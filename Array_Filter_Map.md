@@ -359,7 +359,7 @@ $extractTermIds = Arr\flatMap(
 );
 
 
-print_r( $mapWithStuff($names) ); //[[term_id => 12, name => 'Bikes'], [term_id => 345, name => 'Sunglasses'],....]
+print_r( $extractTermIds($categories) ); //[[term_id => 12, name => 'Bikes'], [term_id => 345, name => 'Sunglasses'],....]
 
 ```
 The above example would yeild a array or arrays if we only went 1 node deeps
@@ -369,7 +369,7 @@ $extractTermIds = Arr\flatMap(
     function($e){ return is_int($e) ? get_term($e) : $e; },
     1
 );
-print_r( $mapWithStuff($names) ); // [ [12,345,675], [342,65745,8656], [32,534,5645], [232,4543,4534], .... ]
+print_r( $extractTermIds($categories) ); // [ [12,345,675], [342,65745,8656], [32,534,5645], [232,4543,4534], .... ]
 
 
 ```
