@@ -21,6 +21,13 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 ### Lib: Arrays
 ### ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
 - ![#f03c15](https://via.placeholder.com/15/f03c15/000000?text=+) `#f03c15`
+```diff
+- text in red
++ text in green
+! text in orange
+# text in gray
+@@ text in purple (and bold)@@
+```
 Can be used with values of any type, apart from null.
 ```php 
 <?php 
