@@ -36,7 +36,8 @@ ___
 ## chunk() : ( int -> bool ) -> ( array -> array )
 **Lib\Arrays**
 
-Chunk any array into any sized sub arrays, useful for preparing batch processes. Array can be preserved (just as array_chunk), defualts to false.
+Chunk any array into any sized sub arrays, useful for preparing batch processes. 
+*Array can be preserved (just as array_chunk), defualts to false.*
 
 ```php 
 <?php 
