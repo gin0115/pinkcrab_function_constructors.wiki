@@ -59,11 +59,11 @@ function pushTail(array $array): callable
 $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
-$nums = Arr\pushHead($nums)(7);
+$nums = Arr\pushTail($nums)(7);
 print_r($nums); //  [2,3,4,5,6,7]
 
 // Or as a custom function.
-$addToMe = Arr\pushHead($nums);
+$addToMe = Arr\pushTail($nums);
 print_r($addToMe(8)); //  [2,3,4,5,6,7,8]
 
 ```
