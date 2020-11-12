@@ -1,10 +1,10 @@
 # Compilers
 
-We have a range of functions which can be used to compile arrays, string, accumulators and more. All of the compilers are immuteable, so can be passed around as variables without worrying about side effects.
+We have a range of functions which can be used to compile arrays, string, accumulators and more. All of the compilers are immutable, so can be passed around as variables without worrying about side effects.
 
 # Array Compilers
-These all work on the same premis, you start by inserting your intiali value. You can then either add a new element or recall the current contents.
-If nothing OR null is passed into the callable, it will reutrn the contents. False is treated as false and doesnt return the contents.
+These all work on the same premise, you start by inserting your initial value. You can then either add a new element or recall the current contents.
+If nothing OR null is passed into the callable, it will return the contents. False is treated as false and doesn't return the contents.
 
 ## arrayCompiler() : ( array -> ( a|null ) ) -> ( a|null )|array[a]
 **Lib\Arrays**
@@ -15,19 +15,19 @@ Can be used with values of any type, apart from null.
 <?php 
 /**
  * Compiles an array if a value is passed.
- * Reutrns the array if nothing passed.
+ * Returns the array if nothing passed.
  *
- * @param array $inital Sets up the inner value.
+ * @param array $initial Sets up the inner value.
  * @return callable
- * @annoation : ( array -> ( a|null ) ) -> ( a|null )|array[a]
+ * @annotation : ( array -> ( a|null ) ) -> ( a|null )|array[a]
  */
-function arrayCompiler(array $inital = []): callable
+function arrayCompiler(array $initial = []): callable
 {
     /**
-     * @param mixed $value Adds value to inner array if value set, else reutrns.
-     * @return callable|mixed Will reutrn a new callable if value passed, else contents.
+     * @param mixed $value Adds value to inner array if value set, else returns.
+     * @return callable|mixed Will return a new callable if value passed, else contents.
      */
-    return function ($value = null) use ($inital): callable|array
+    return function ($value = null) use ($initial): callable|array
 }
 
 // Example
@@ -45,25 +45,25 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third', 4, [5], true]
 ## arrayCompilerTyped() : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
 **Lib\Arrays**
 
-Works like the regular arrayCompiler but requires an additiona validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like 'is_string' or 'is_bool'
+Works like the regular arrayCompiler but requires an additions validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like 'is_string' or 'is_bool'
 
 ```php 
 <?php 
 /**
  * Compiles an array if a value is passed.
- * Reutrns the array if nothing passed.
+ * Returns the array if nothing passed.
  *
  * @param array $inital Sets up the inner value.
  * @return callable
- * @annoation : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
+ * @annotation : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
  */
-function arrayCompilerTyped(callable $validator, array $inital = []): callable
+function arrayCompilerTyped(callable $validator, array $initial = []): callable
 {
     /**
-     * @param mixed $value Adds value to inner array if value set, else reutrns.
-     * @return callable|mixed Will reutrn a new callable if value passed, else contents.
+     * @param mixed $value Adds value to inner array if value set, else returns.
+     * @return callable|mixed Will return a new callable if value passed, else contents.
      */
-    return function ($value = null) use ($validator, $inital): callable|array
+    return function ($value = null) use ($validator, $initial): callable|array
 }
 
 // Example
@@ -81,7 +81,7 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 ```
 
 # String Compilers
-Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
+Like the Array compilers, these work by continuously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
 
 ## stringCompiler() : ( string -> ( string ) ) -> ( string )|string
 **Lib\Strings**
@@ -96,7 +96,7 @@ Compiles a string from as many parts that are passed in.
  * @param string $initial
  * @return callable
  * @throws TypeError If not string or null passed.
- * @annoation : ( string -> ( string ) ) -> ( string )|string
+ * @annotation : ( string -> ( string ) ) -> ( string )|string
  */
 function stringCompiler(string $initial = ''): callable
 {
@@ -136,7 +136,7 @@ This will throw a TypeError if a none INT or Null value is passed.
  * @param int $initial
  * @return callable
  * @throws TypeError If not int or null passed.
- * @annoation : ( int -> ( int ) ) -> ( int )|int
+ * @annotation : ( int -> ( int ) ) -> ( int )|int
  */
 function accumulatorInt(int $initial = 0): callable
 {
@@ -169,7 +169,7 @@ This will throw a TypeError if a none FLOAT or Null value is passed.
  * @param float $initial
  * @return callable
  * @throws TypeError If not float or null passed.
- * @annoation : ( float -> ( float ) ) -> ( float )|float
+ * @annotation : ( float -> ( float ) ) -> ( float )|float
  */
 function accumulatorFloat(float $initial = 0): callable
 {
