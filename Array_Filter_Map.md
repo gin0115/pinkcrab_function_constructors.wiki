@@ -1,7 +1,7 @@
 # Arrays: Filter & Map
 
 Map and Filter are the most common functional patterns that can be done in most programming language. While PHP's array_filter and array_map are very flexible, they can get long winded if you want to allow various options.
-
+___
 ## filter() : ( a -> bool ) -> ( array[a|b] -> array[a|empty] )
 **Lib\Arrays**
 
