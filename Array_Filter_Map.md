@@ -260,7 +260,17 @@ function mapKey(callable $func): callable
 // Example
 $data = [ 'a'=>1,'b'=>2,'c'=>3 ];
 
-// If they key is a, make it b
+// If they key is a, make it e
+$makeAs_Es = Arr\mapKey(function($e){
+    return $e === 'a' ? 'e' : $e;
+});
+
+
+print_r( $makeAs_Es($data) ); //  ['e' => 1, 'b'=>2,'c'=>3]
+
+// Overwriting keys.
+
+// If they key is a, make it b, b=>2 will overwrite the newly created b=>1 (from a=>1)
 $makeAs_Bs = Arr\mapKey(function($e){
     return $e === 'a' ? 'b' : $e;
 });
