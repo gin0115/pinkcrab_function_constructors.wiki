@@ -12,8 +12,8 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 Can be used with values of any type, apart from null.
 
 
-```diff
-+ ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
+```html
+<b style="color:red"> ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]</b>
 ```
 ```php 
 <?php 
