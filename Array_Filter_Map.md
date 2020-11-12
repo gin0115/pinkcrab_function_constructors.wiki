@@ -326,8 +326,7 @@ ___
 
 flatMap combines the flattenByN function and array map. Allowing each element to be run through the map function, as it is flattened.
 
-Like flattenByN, you can denote how many nodes deep you want to flatten. This allows for taking arrays of associated meta data and return back a mapped array.
-Any duplicated keys, will be overwritten by the next value with the same key. See flattenByN docs for more details.
+Like flattenByN, you can denote how many nodes deep you want to flatten. This is ideal for turns an array of arrays of ids and resolving into objects.
 
 **PLEASE NOTE ALL KEYS ARE LOST WHEN USING THIS**
 
