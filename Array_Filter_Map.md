@@ -280,3 +280,43 @@ print_r( $makeAs_Bs($data) ); //  ['b'=>2,'c'=>3]
 
 ```
 ___
+## mapWith() : ( (a -> ...b -> c) -> ...b ) -> ( array -> array )
+**Lib\Arrays**
+
+This allows the passing of additional data into an array map. The passed data can be any type is as variadics. 
+
+This is very useful for mapping objects/array with data only avliable at runtime.
+
+```php 
+<?php 
+/**
+ * @param callable $func
+ * @return callable
+ * @annoation : ( (a -> b) -> ...c ) -> ( array -> array )
+ */
+function mapWith(callable $func, ...$data): callable
+{
+    return function (array $array) use ($func, $data): array
+
+// Example
+$names = [ 'James', 'Kim', 'Sam', 'Jane' ];
+
+// If they key is a, make it e
+$mapWithStuff = Arr\mapWith(
+    function($e, $additional){
+        return [
+            'name' => $e, 
+            'a'=>$additional[0] . $e,
+            'b'=>$additional[1] . $e, 
+        ];
+    },
+    'foo_',
+    'bar-'
+);
+
+
+print_r( $mapWithStuff($names) ); //  [['name'=>'James, 'a'=>'foo_James', 'b'=>bar-James'],..]
+
+
+```
+___
