@@ -176,7 +176,6 @@ $replaceItems = Arr\replace($replacements,$replacements2);
 
 print_r($replaceItems( $base )); //  ['grape','banana','apple','raspberry','cherry']
 ```
-
 ___
 ## replaceRecursive() : ( ...array[b] ) -> ( array[a] -> array[a|b] )
 **Lib\Arrays**
@@ -215,5 +214,49 @@ $replacements = [
 $replaceItems = Arr\replaceRecursive($replacements);
 
 print_r($replaceItems( $base )); //  ['citrus'  => [ 'pineapple'],'berries' => [ 'blueberry', raspberry'],]
+```
+
+___
+## sumWhere() : ( a -> int|float ) -> ( array -> int|float )
+**Lib\Arrays**
+
+Allows you to pass a funciton which can be used to extract a value from an array element and use that to do a sum of all elements in an array.
+
+```php 
+<?php 
+/**
+ * @param callable $function The function to return the value for array sum
+ * @return callable
+ * @annotation : ( a -> int|float ) -> ( array -> int|float )
+ */
+function sumWhere(callable $function): callable
+{
+    /**
+	 * @param array $array Array to do sum() on.
+	 * @return int|float The total.
+	 */
+	return function (array $array) use ($function): int|float
+
+// Example
+$data = [
+    (object)['id' => 1,
+    'cost' => 12.55
+    ],
+    (object)['id' => 3,
+    'cost' => 2.45
+    ],
+    (object)['id' => 34,
+    'cost' => 99.99
+    ],
+    (object)['id' => 12,
+    'cost' => 100.01
+    ],
+];
+
+$costSum = Arr\sumWhere(function ($e) {
+    return $e->cost;
+});
+
+print_r($costSum( $data )); //  215.00
 ```
 
