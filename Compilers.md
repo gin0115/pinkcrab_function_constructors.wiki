@@ -11,10 +11,6 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 
 Can be used with values of any type, apart from null.
 
-
-```diff
-+ : ( array -> ( a|null ) ) -> ( a|null )|array[a]
-```
 ```php 
 <?php 
 /**
@@ -46,15 +42,11 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third', 4, [5], true]
 
 ```
 
-## arrayCompilerTyped()
+## arrayCompilerTyped() : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
 **Lib\Arrays**
 
 Works like the regular arrayCompiler but requires an additiona validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like 'is_string' or 'is_bool'
 
-
-```diff
-+ : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
-```
 ```php 
 <?php 
 /**
