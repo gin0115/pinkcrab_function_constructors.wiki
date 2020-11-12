@@ -119,4 +119,4 @@ print $crazySafe('HeLlO'); // null
 print $crazy('HeLlO');//TypeError: Argument 1 passed to ..Strings\{closure}() must be of the type string, null given
 
 ```
-While it doesnt help with type mismatches, it does make some operations a little safer. Although catching those errors in a try catch, can sometimes be useful.
+While it doesnt help with type mismatches, it does make some operations a little safer. Although you can catch errors with just compose()
