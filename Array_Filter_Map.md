@@ -10,8 +10,6 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 ```php 
 <?php 
 /**
- * Use array_filter as a patial.
- *
  * @param callable $callable The function to apply to the array.
  * @return callable
  * @annoation : ( (a -> bool) ) -> ( array[ab] ) -> array[a|null]
@@ -43,9 +41,6 @@ Alows the passing of multiple callbacks to create a custom array filter. This wi
 ```php 
 <?php 
 /**
- * Creates a callback for running an array through various callbacks for any true response.
- * Wrapper for creating a OR group of callbacks and running through array filter.
- *
  * @param callable ...$callables
  * @return callable
  * @annoation : ( ...(a -> bool) ) -> array[ab] -> array[a|null]
@@ -81,9 +76,6 @@ The filterOr, filterAnd takes a collection of callbacks to create a custom filte
 ```php 
 <?php 
 /**
- * Creates a callback for running an array through various callbacks for all true response.
- * Wrapper for creating a AND group of callbacks and running through array filter.
- *
  * @param callable ...$callables
  * @return callable
  * @annoation : ( ...(a -> bool) ) -> array[ab] -> array[a|null]
@@ -119,8 +111,6 @@ Applies the filter passed to an array and returns the first value. The array mus
 ```php 
 <?php 
 /**
- * Returns a callable for running array filter and getting the first value.
- *
  * @param callable $func
  * @return callable
  * @annoation : (a -> bool) -> ( array[ab] ) -> a|null
@@ -155,8 +145,6 @@ Like filter first, but returns the last element or null.
 ```php 
 <?php 
 /**
- * Returns a callable for running array filter and getting the first value.
- *
  * @param callable $func
  * @return callable
  * @annoation : (a -> bool) -> ( array[ab] ) -> a|null
