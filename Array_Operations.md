@@ -25,11 +25,9 @@ function groupBy(callable $function): callable
 // Example
 $names = ["James Smith", "Betty Jones", "Jane Power", "Rebecca Smith"];
 
-// Creating a custom filter function, using filterOr
-$groupByFirstLetter = Arr\filter(function($e){
+$groupByFirstLetter = Arr\groupBy(function($e){
     return $e[0];
 });
-
 
 print_r($groupByFirstLetter( $names )); //  ["J" => ["James Smith", "Jane Power"], "B" => ["Betty Jones"],...]
 
