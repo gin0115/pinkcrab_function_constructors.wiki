@@ -13,7 +13,7 @@ Can be used with values of any type, apart from null.
 
 
 ```diff
-+ ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
++ fn( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
 ```
 ```php 
 <?php 
@@ -52,7 +52,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
 
 
 ```diff
-+ ( (a -> bool) -> array[a] ) -> (a) -> (a)|array[a]
++ fn( fn(a -> bool) -> array[a] ) -> fn(a) -> fn(a)|array[a]
 ```
 ```php 
 <?php 
