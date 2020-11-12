@@ -170,3 +170,43 @@ $lastSmith = Arr\filterLast(
 print_r($lastSmith( $names )); //  ["Rebecca Smith"]
 
 ```
+
+## filterMap() : ( a -> bool ) -> ( a -> b ) -> ( array[a|b] -> [b|null] )
+**Lib\Arrays**
+
+Takes an array, applies a filter function, then runs the resulting array through an a map function.
+
+```php 
+<?php 
+/**
+ * @param callable $filter Function to of filter contents
+ * @param callable $map Function to map results of filter funciton.
+ * @return callable
+ * @annoation : ( a -> bool ) -> ( a -> b ) -> ( array[a|b] -> [b|null] )
+ */
+function filterMap(callable $filter, callable $map): callable
+{
+    /**
+     * @param array $array The arry to filter then map.
+     * @return array
+     */
+    return function (array $array) use ($filter, $map): array
+}
+
+// Example
+$nums = [1,2,3,4,5,6,7,8,9,10];
+
+// Create a filterMapper which extracts all even numbers and doubles them
+$doubledEvenNumbers = Arr\filterMap(
+    function ($a) { // is even
+        return $a % 2 === 0;
+    },
+    function ($b) { // double it
+        return $b * 2;
+    }
+);
+
+
+print_r($doubledEvenNumbers( $nums )); //  [4,8,12,16,18,20]
+
+```
