@@ -68,3 +68,44 @@ print_r($addToMe(8)); //  [2,3,4,5,6,7,8]
 
 ```
 
+## head() : array[a,b] -> a|null
+**Lib\Arrays**
+
+Takes the first value from an array, doesnt alter the intial array.
+
+```php 
+<?php 
+/**
+ * @param array $array The array.
+ * @return mixed Will return the first value is array is not empty, else null.
+ * @annotaion: array -> a
+ */
+function head(array $array): mixed
+
+// Example
+$nums = [2,3,4,5,6];
+print_r( Arr\head($nums)); //  2
+
+print_r( Arr\head([])); //  null
+```
+
+## tail() : array[a,b] -> a|null
+**Lib\Arrays**
+
+Takes the first value from an array, doesnt alter the intial array.
+
+```php 
+<?php 
+/**
+ * @param array $array The array.
+ * @return mixed Will return the last value is array is not empty, else null.
+ * @annotaion: array -> a
+ */
+function tail(array $array): mixed
+
+// Example
+$nums = [2,3,4,5,6];
+print_r( Arr\tail($nums)); //  6
+
+print_r( Arr\tail([])); //  null
+```
