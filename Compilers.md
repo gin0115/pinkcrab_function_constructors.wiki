@@ -205,6 +205,7 @@ function accumulatorFloat(float $initial = 0): callable
 $floatAccumulator = Num\accumulatorInt(0.5);
 $floatAccumulator = $floatAccumulator(1.3);
 $floatAccumulator = $floatAccumulator(2.7);
+$floatAccumulator = $floatAccumulator(-1.5);
 
-print_r($floatAccumulator()); // 4.5
+print_r($floatAccumulator()); // 3
 ```
