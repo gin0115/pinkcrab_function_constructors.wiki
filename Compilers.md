@@ -20,7 +20,7 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 ## arrayCompiler()
 ### Lib: Arrays
 ### ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
-
+<span style="color:blue">some *blue* text</span>.
 Can be used with values of any type, apart from null.
 ```php 
 <?php 
