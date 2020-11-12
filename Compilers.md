@@ -49,7 +49,7 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third', 4, [5], true]
 ## arrayCompilerTyped()
 **Lib\Arrays**
 
-Works like the regular arrayCompiler but requires an additiona validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like is_string, is_bool
+Works like the regular arrayCompiler but requires an additiona validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like 'is_string' or 'is_bool'
 
 
 ```diff
