@@ -330,7 +330,7 @@ Like flattenByN, you can denote how many nodes deep you want to flatten. This is
 
 **PLEASE NOTE ALL KEYS ARE LOST WHEN USING THIS**
 
-Best used with arrays of simple data, custom loops will be better suited from extracting from objects and arrays.
+Best used with arrays of simple data, using pipes or function composition to create more complex flatMaps can be done for specific usecases.
 
 ```php 
 <?php 
