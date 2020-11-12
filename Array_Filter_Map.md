@@ -32,7 +32,7 @@ $isSmith = Arr\filter(Str\contains('Smith'));
 print_r($isSmith( $names )); //  ["James Smith", "Rebecca Smith"]
 
 ```
-
+___
 ## filterOr() : ( ...(a -> bool) ) -> ( array[ab] -> array[a|null] )
 **Lib\Arrays**
 
@@ -67,7 +67,7 @@ $isSmithOrJones = Arr\filterOr(
 print_r($isSmithOrJones( $names )); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
 ```
-
+___
 ## filterAnd() : ( ...(a -> bool) ) ->  ( array[ab] -> array[a|null] )
 **Lib\Arrays**
 
@@ -102,7 +102,7 @@ $isSamAndPower = Arr\filterAnd(
 print_r($isSamAndPower( $names )); //  ["Sam Power"]
 
 ```
-
+___
 ## filterFirst() : (a -> bool) -> (array[ab] -> a|null)
 **Lib\Arrays**
 
@@ -136,7 +136,7 @@ $firstSmith = Arr\filterFirst(
 print_r($firstSmith( $names )); //  ["Sam Smith"]
 
 ```
-
+___
 ## filterLast() : (a -> bool) -> (array[ab] -> a|null)
 **Lib\Arrays**
 
@@ -170,7 +170,7 @@ $lastSmith = Arr\filterLast(
 print_r($lastSmith( $names )); //  ["Rebecca Smith"]
 
 ```
-
+___
 ## filterMap() : ( a -> bool ) -> ( a -> b ) -> ( array[a|b] -> [b|null] )
 **Lib\Arrays**
 
@@ -206,11 +206,10 @@ $doubledEvenNumbers = Arr\filterMap(
     }
 );
 
-
 print_r($doubledEvenNumbers( $nums )); //  [4,8,12,16,18,20]
 
 ```
-
+___
 ## map() : ( a -> b ) -> ( array[a] -> array[b] )
 **Lib\Arrays**
 
@@ -241,3 +240,4 @@ $isSmith = Arr\filter(Str\contains('Smith'));
 print_r($isSmith( $names )); //  ["James Smith", "Rebecca Smith"]
 
 ```
+___
