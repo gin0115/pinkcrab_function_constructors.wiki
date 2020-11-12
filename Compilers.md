@@ -13,7 +13,7 @@ Can be used with values of any type, apart from null.
 
 
 ```diff
-+ fn( array -> fn(a) ) -> fn(a)|array[a]
++ ( array -> ( a|null ) ) -> ( a|null )|array[a]
 ```
 ```php 
 <?php 
@@ -23,6 +23,7 @@ Can be used with values of any type, apart from null.
  *
  * @param array $inital Sets up the inner value.
  * @return callable
+ * @annoation : ( array -> ( a|null ) ) -> ( a|null )|array[a]
  */
 function arrayCompiler(array $inital = []): callable
 {
@@ -52,7 +53,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
 
 
 ```diff
-+ fn( fn(a -> bool) -> array[a] ) -> fn(a)|array[a]
++ ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
 ```
 ```php 
 <?php 
@@ -62,6 +63,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
  *
  * @param array $inital Sets up the inner value.
  * @return callable
+ * @annoation : ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
  */
 function arrayCompilerTyped(callable $validator, array $inital = []): callable
 {
@@ -90,7 +92,7 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
 
 ```diff
-+ fn(string) -> fn(string)|string
++ ( string ) -> ( string )|string
 ```
 ```php 
 <?php 
@@ -100,7 +102,7 @@ Like the Array compilers, these work by continously adding to the current to str
  * @param string $initial
  * @return callable
  * @throws TypeError If not string.
- * @annoation : fn(string) -> fn(string)|string
+ * @annoation : ( string ) -> ( string )|string
  */
 function stringCompiler(string $initial = ''): callable
 {
