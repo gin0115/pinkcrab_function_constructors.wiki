@@ -1,42 +1,21 @@
-# Welcome
+# PinkCrab :: FunctionConstructors
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+This is a libary of functions to make doing Functional operations with the standard PHP libray a little easier. Aside from the collection of "Partial Applicaion" wrappers to the standard libray, we have some helper functions too. 
 
-## Wiki features
+```php 
+<?php 
+$names = ["James Smith", "Betty Jones", "Sam Power", "Rebecca Smith"];
+$smiths = array_filter($names, Str\contains('Smith'));
+print_r($smiths); //  ["James Smith", "Rebecca Smith"]
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. The [Bitbucket documentation](https://confluence.atlassian.com/x/FA4zDQ) has more information about using a wiki.
+// Creating a custom filter function, using filterOr
+$isSmithOrJones = Arr\filterOr(Str\contains('Smith'), Str\contains('Jones'))
+$smithOrJones = $isSmithOrJones($names);
+print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
-
-Go ahead and try:
-
-```
-$ git clone https://bitbucket.org/pinkcrab/function_constructors.git/wiki
-```
-
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
-
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
+// You can also call this directly.
+$smithOrJones = Arr\filterOr(Str\contains('Smith'), Str\contains('Jones'))($names);
+print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
 ```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-```
-
-
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
-
-
-Have fun!
+* [Compilers](Compilers)
