@@ -12,8 +12,8 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 Can be used with values of any type, apart from null.
 
 
-```html
-<b style="color:red"> ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]</b>
+```diff
++ ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
 ```
 ```php 
 <?php 
@@ -42,5 +42,46 @@ $arrayCompiler = $arrayCompiler(4);
 $arrayCompiler = $arrayCompiler([5]);
 $arrayCompiler = $arrayCompiler(true);
 print_r($arrayCompiler()); // ['First', 'Second', 'Third', 4, [5], true]
+
+```
+
+## arrayCompilerTyped()
+**Lib\Arrays**
+
+Works like the regular arrayCompiler but requires an additiona validator function to be passed in. This needs to be a simple fn(a)->bool callable, like is_string, is_bool
+
+
+```diff
++ ( (a -> bool) -> array[a] ) -> (a) -> (a)|array[a]
+```
+```php 
+<?php 
+/**
+ * Compiles an array if a value is passed.
+ * Reutrns the array if nothing passed.
+ *
+ * @param array $inital Sets up the inner value.
+ * @return callable
+ */
+function arrayCompilerTyped(callable $validator, array $inital = []): callable
+{
+    /**
+     * @param mixed $value Adds value to inner array if value set, else reutrns.
+     * @return callable|mixed Will reutrn a new callable if value passed, else contents.
+     */
+    return function ($value = null) use ($validator, $inital): callable|array
+}
+
+// Example
+$arrayCompiler = Arr\arrayCompiler('is_string',['First']);
+$arrayCompiler = $arrayCompiler('Second');
+$arrayCompiler = $arrayCompiler('Third');
+print_r($arrayCompiler()); // ['First', 'Second', 'Third']
+
+// None of these values will be added
+$arrayCompiler = $arrayCompiler(4);
+$arrayCompiler = $arrayCompiler([5]);
+$arrayCompiler = $arrayCompiler(true);
+print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 
 ```
