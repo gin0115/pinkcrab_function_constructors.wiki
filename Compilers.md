@@ -83,14 +83,11 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 # String Compilers
 Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
 
-## stringCompiler()
+## stringCompiler() : ( string -> ( string ) ) -> ( string )|string
 **Lib\Strings**
 
 Compiles a string from as many parts that are passed in.
 
-```diff
-+ : ( string -> ( string ) ) -> ( string )|string
-```
 ```php 
 <?php 
 /**
@@ -124,16 +121,13 @@ print_r($stringCompiler()); // 'Start Log:Something happened. Something Else hap
 # Numeric Accumulators
 If you need to accumulate a numbers, these will allow you an immutable accumulator that you can pass around and callout its values at any times. The accumulators all come in Int and Float types.
 
-## accumulatorInt()
+## accumulatorInt() : ( int -> ( int ) ) -> ( int )|int
 **Lib\Numbers**
 
 Adds the passed value and returns a callable holding the new total. Like the above compilers, passing nothing or null, will out the existing total.
 
 This will throw a TypeError if a none INT or Null value is passed.
 
-```diff
-+ : ( int -> ( int ) ) -> ( int )|int
-```
 ```php 
 <?php 
 /** 
@@ -160,16 +154,13 @@ $numAccumulartor = $numAccumulartor(2);
 print_r($numAccumulartor()); // 3
 ```
 
-## accumulatorFloat()
+## accumulatorFloat() : ( float -> ( float ) ) -> ( float )|float
 **Lib\Numbers**
 
 Like the accumulatorInt() but for floats only.
 
 This will throw a TypeError if a none FLOAT or Null value is passed.
 
-```diff
-+ : ( float -> ( float ) ) -> ( float )|float
-```
 ```php 
 <?php 
 /** 
