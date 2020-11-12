@@ -97,7 +97,7 @@ Like the Array compilers, these work by continously adding to the current to str
 Compiles a string from as many parts that are passed in.
 
 ```diff
-+ ( string ) -> ( string )|string
++ ( string -> ( string ) ) -> ( string )|string
 ```
 ```php 
 <?php 
@@ -107,7 +107,7 @@ Compiles a string from as many parts that are passed in.
  * @param string $initial
  * @return callable
  * @throws TypeError If not string or null passed.
- * @annoation : ( string ) -> ( string )|string
+ * @annoation : ( string -> ( string ) ) -> ( string )|string
  */
 function stringCompiler(string $initial = ''): callable
 {
