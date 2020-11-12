@@ -20,12 +20,11 @@ When using just compose(), there is no checks made of the values being passed th
  * @annotaion: (...(a -> b)) -> ( a -> b )
  */
 function compose(callable ...$callables): callable
-{
     /**
      * @param mixed The value passed into the functions
      * @return mixed The final result.
      */
-    return function ($e) use ($callables)
+    return function (mixed $e) use ($callables): mixed
 
 ```
 **Examples**
@@ -81,56 +80,43 @@ $priceHtml = $getProductPrice($productId);
 ## composeSafe() : (...(a -> a)) -> ( a -> a )
 **Lib\General**
 
-Compared to **compose()**, **composeSafe()** does some basic 
+Compared to **compose()**, **composeSafe()** does some basic type checking. If any function in the chain returns as null, all the remaining functions are skipped and null is returned at the end. While this wont prevent type mismatches, it should catch most issues, especially when working purely with strings or numbers.
 
 ```php 
 <?php 
 /**
  * @param callable ...$callables
  * @return callable
- * @annotaion: (...(a -> b)) -> ( a -> b )
+ * @annotaion: ( ...( a -> a ) ) -> ( a -> a )
  */
-function compose(callable ...$callables): callable
+function composeSafe(callable ...$callables): callable
 {
     /**
      * @param mixed The value passed into the functions
-     * @return mixed The final result.
+     * @return mixed|null The final result or null.
      */
-    return function ($e) use ($callables)
+    return function (mixed $e) use ($callables): mixed {
 
 ```
 **Examples**
 
-We will create a function that appends and prepends a string with some *words*. Then makes it all uppercase and finally makes the first letter lower case. 
+Using the intial function that messed with a string, we will add in one which returns null.
 
 ```php 
 <?php 
-$crazy = F\compose
+$crazySafe = F\composeSafe
     ( Str\append(' Honestly thats it.')
+    , F\always(null) // This always returns null (or any other value we set to it).
     , Str\prepend('Well it had to start somewhere, didnt it? ')
     , 'strtoupper'
     , 'lcfirst'
     );
 
-// Then we can call it
-print $crazy('HeLlO'); // "wELL IT HAD TO START SOMEWHERE, DIDNT IT? HELLO. HONESTLY THATS IT."
+// If we created the above with composeSafe
+print $crazySafe('HeLlO'); // null
 
-print $crazy('Anything really can be passed, you can even used in a array map.'); // "wELL IT HAD TO START SOMEWHERE, DIDNT IT? Anything really can be passed, you can even used in a array map.. HONESTLY THATS IT."
-```
-In this example we can turn any string|int|float into a 2 decimal point string (uses number_format), prepend the £ symbol and then wrap into a span. 
-
-Rather than using the prepend function again, we have substituted for an line, arrow function. This can also be done with the regular anonymous function too.
-
-```php 
-<?php 
-$formatPrice = F\compose
-    ( Str\decimialNumber()
-    , fn($e) => "£{$e}" // Str\prepend('£')
-    , Str\tagWrap('span class="formatted_price"', 'span')
-    );
-
-print $formatPrice(12.1); // <span class="formatted_price>£12.10</span>
-print $formatPrice("125"); // <span class="formatted_price>£125.00</span>
-print $formatPrice(9.99999999999999999); // <span class="formatted_price>£10.00</span>
+// But if we just use compose
+print $crazy('HeLlO');//TypeError: Argument 1 passed to ..Strings\{closure}() must be of the type string, null given
 
 ```
+While it doesnt help with type mismatches, it does make some operations a little safer. Although catching those errors in a try catch, can sometimes be useful.
