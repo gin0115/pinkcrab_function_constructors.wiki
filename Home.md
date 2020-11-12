@@ -15,7 +15,7 @@ $isSmithOrJones = Arr\filterOr(Str\contains('Smith'), Str\contains('Jones'))
 $smithOrJones = $isSmithOrJones($names);
 print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
-// You can also call this directly.
+// You can also call this directly using currying (not a suggested formatting)
 $smithOrJones = 
     Arr\filterOr
     ( Str\contains('Smith')
