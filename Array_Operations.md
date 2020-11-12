@@ -141,3 +141,45 @@ print_r($depth3( $example )); //  [1,2,3,4,5,6,7,[[8]],9]
 print_r($depthN( $example )); //  [1,2,3,4,5,6,7,8,9]
 
 ```
+___
+## replaceRecursive() : ( ...array[b] ) -> ( array[a] -> array[b] )
+**Lib\Arrays**
+
+Acts as a wrapper for **array_replace_recursive()**, where you can pass in arrays of values to repplace with. 
+
+Works with Multidimensal arrays, just ensure both base and replacements have the same keys.
+
+```php 
+<?php 
+/**
+ * @param array ...$with The array values to replace with
+ * @return callable
+ * @annoation : ( ...array[b] ) -> ( array[a] -> array[b] )
+ */
+function replaceRecursive(array ...$with): callable
+{
+	/**
+	 * @param array $array The array to have elements replaced from.
+	 * @return array Array with replacements.
+	 */
+    return function (array $array) use ($with): array
+
+// Example
+$base = [
+    'citrus'  => ['orange'],
+    'berries' => ['apple', 'raspberry'],
+];
+
+// Values to replace with.
+$replacements = [
+    'citrus'  => ['pineapple'],
+    'berries' => ['blueberry'],
+];
+
+$replaceItems = Arr\replaceRecursive($replacements);
+
+print_r($replaceItems( $base )); //  ['citrus'  => [ 'pineapple'],'berries' => [ 'blueberry', raspberry'],]
+
+
+```
+
