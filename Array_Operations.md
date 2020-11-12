@@ -29,7 +29,7 @@ $groupByFirstLetter = Arr\groupBy(function($e){
     return $e[0];
 });
 
-print_r($groupByFirstLetter( $names )); //  ["J" => ["James Smith", "Jane Power"], "B" => ["Betty Jones"],...]
+print_r($groupByFirstLetter( $names )); //  ["J" => ["James Smith", "Jane Power"], "B" => ["Betty Jones"],"R" => ["Rebecca Smith"]]
 
 ```
 ___
