@@ -49,7 +49,11 @@ Chunk any array into any sized sub arrays, useful for preparing batch processes.
  */
 function chunk(int $count, bool $preserveKeys = false): callable
 {
-    return function (array $array) use ($count, $preserveKeys): array
+    /**
+	 * @param array $array Array to chunk
+	 * @return array
+	 */
+	return function (array $array) use ($count, $preserveKeys): array
 
 // Example
 $names = ["James Smith", "Betty Jones", "Jane Power", "Rebecca Smith"];
