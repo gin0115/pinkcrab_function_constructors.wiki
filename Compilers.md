@@ -6,8 +6,7 @@ We have a range of functions which can be used to compile arrays, string, accumu
 These all work on the same premis, you start by inserting your intiali value. You can then either add a new element or recall the current contents.
 If nothing OR null is passed into the callable, it will reutrn the contents. False is treated as false and doesnt return the contents.
 
-## arrayCompiler()
-### : ( array -> ( a|null ) ) -> ( a|null )|array[a]
+## arrayCompiler() : ( array -> ( a|null ) ) -> ( a|null )|array[a]
 **Lib\Arrays**
 
 Can be used with values of any type, apart from null.
