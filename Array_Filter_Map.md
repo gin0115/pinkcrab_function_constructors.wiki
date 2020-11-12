@@ -315,7 +315,7 @@ $mapWithStuff = Arr\mapWith(
 );
 
 
-print_r( $mapWithStuff($names) ); //  [['name'=>'James, 'a'=>'foo_James', 'b'=>bar-James'],..]
+print_r( $mapWithStuff($names) ); //  [['name'=>'James, 'a'=>'foo_James', 'b'=>bar-James'],['name'=>'Kim'..]
 
 
 ```
