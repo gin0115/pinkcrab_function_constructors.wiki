@@ -2,6 +2,8 @@
 
 This is a libary of functions to make doing Functional operations with the standard PHP libray a little easier. Aside from the collection of "Partial Applicaion" wrappers to the standard libray, we have some helper functions too. 
 
+Most of the functions in the libary can eithe be used to create a function, or can themselves be used as directly callable fucntions, by using currying.
+
 ```php 
 <?php 
 $names = ["James Smith", "Betty Jones", "Sam Power", "Rebecca Smith"];
@@ -18,4 +20,5 @@ $smithOrJones = Arr\filterOr(Str\contains('Smith'), Str\contains('Jones'))($name
 print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
 ```
+## Pages
 * [Compilers](Compilers)
