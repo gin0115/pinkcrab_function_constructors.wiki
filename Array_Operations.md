@@ -81,10 +81,10 @@ function column(string $column, ?string $key = null): callable
 
 // Example
 $names = [
-        ['userRef' => 'smi2', 'name' => 'James Smith'], 
-        ['userRef' => 'jon4', 'name' => 'Betty Jones'], 
-        ['userRef' => 'pow1', 'name' => 'Jane Power'], 
-        ['userRef' => 'smi78', 'name' => 'Rebecca Smith']
+        ['userRef' => 'smi2', 'name' => 'James Smith', 'accType' => 'reg', ....], 
+        ['userRef' => 'jon4', 'name' => 'Betty Jones', 'accType' => 'reg', ....], 
+        ['userRef' => 'pow1', 'name' => 'Jane Power', 'accType' => 'reg', ....], 
+        ['userRef' => 'smi78', 'name' => 'Rebecca Smith', 'accType' => 'reg', ....]
     ];
 
 $byUserRef = Arr\column('name', 'userRef');
