@@ -141,8 +141,44 @@ print_r($depth3( $example )); //  [1,2,3,4,5,6,7,[[8]],9]
 print_r($depthN( $example )); //  [1,2,3,4,5,6,7,8,9]
 
 ```
+
 ___
-## replaceRecursive() : ( ...array[b] ) -> ( array[a] -> array[b] )
+## replace() : ( ...array[b] ) -> ( array[a] -> array[a|b] )
+**Lib\Arrays**
+
+Acts as a wrapper for **array_replace()**, where you can pass in arrays of values to repplace with. 
+
+Unlike replaceRecursive this only works with simple flat 1d arrays. 
+
+Uses the keys from the arrays passed in with replacements to denote where to update. If they key in the replacment array, doesnt exist in the base array, it will be created.
+
+```php 
+<?php 
+/**
+ * @param array ...$with The array values to replace with
+ * @return callable
+ * @annoation : ( ...array[b] ) -> ( array[a] -> array[a|b] )
+ */
+function replaceRecursive(array ...$with): callable
+{
+	/**
+	 * @param array $array The array to have elements replaced from.
+	 * @return array Array with replacements.
+	 */
+    return function (array $array) use ($with): array
+
+// Example
+$base =["orange", "banana", "apple", "raspberry"];
+$replacements =[0 => "pineapple", 4 => "cherry"];
+$replacements2 =[0 => "grape"];
+
+$replaceItems = Arr\replace($replacements,$replacements2);
+
+print_r($replaceItems( $base )); //  ['grape','banana','apple','raspberry','cherry']
+```
+
+___
+## replaceRecursive() : ( ...array[b] ) -> ( array[a] -> array[a|b] )
 **Lib\Arrays**
 
 Acts as a wrapper for **array_replace_recursive()**, where you can pass in arrays of values to repplace with. 
@@ -154,7 +190,7 @@ Works with Multidimensal arrays, just ensure both base and replacements have the
 /**
  * @param array ...$with The array values to replace with
  * @return callable
- * @annoation : ( ...array[b] ) -> ( array[a] -> array[b] )
+ * @annoation : ( ...array[b] ) -> ( array[a] -> array[a|b] )
  */
 function replaceRecursive(array ...$with): callable
 {
@@ -179,7 +215,5 @@ $replacements = [
 $replaceItems = Arr\replaceRecursive($replacements);
 
 print_r($replaceItems( $base )); //  ['citrus'  => [ 'pineapple'],'berries' => [ 'blueberry', raspberry'],]
-
-
 ```
 
