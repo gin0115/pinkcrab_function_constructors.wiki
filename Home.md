@@ -17,7 +17,7 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
 // You can also call this directly.
 $smithOrJones = Arr\filterOr
-    (Str\contains('Smith')
+    ( Str\contains('Smith')
     , Str\contains('Jones')
     )
     ($names);
