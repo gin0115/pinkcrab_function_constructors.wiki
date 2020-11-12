@@ -331,6 +331,8 @@ Any duplicated keys, will be overwritten by the next value with the same key. Se
 
 **PLEASE NOTE ALL KEYS ARE LOST WHEN USING THIS**
 
+Best used with arrays of simple data, custom loops will be better suited from extracting from objects and arrays.
+
 ```php 
 <?php 
 /**
