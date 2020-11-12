@@ -363,7 +363,7 @@ $extractTermIds = Arr\flatMap(
 print_r( $extractTermIds($categories) ); //[[term_id => 12, name => 'Bikes'], [term_id => 345, name => 'Sunglasses'],....]
 
 ```
-The above example would yeild a array or arrays if we only went 1 node deeps
+The above example would yeild a array of arrays if we only went 1 node deeps
 ```php 
 <?php
 $extractTermIds = Arr\flatMap(
