@@ -161,7 +161,7 @@ function accumulatorInt(int $initial = 0): callable
 }
 
 // Example
-$numAccumulartor = Str\accumulatorInt(0);
+$numAccumulartor = Num\accumulatorInt(0);
 $numAccumulartor = $numAccumulartor(1);
 $numAccumulartor = $numAccumulartor(2);
 
@@ -202,7 +202,7 @@ function accumulatorFloat(float $initial = 0): callable
 }
 
 // Example
-$floatAccumulator = Str\accumulatorInt(0.5);
+$floatAccumulator = Num\accumulatorInt(0.5);
 $floatAccumulator = $floatAccumulator(1.3);
 $floatAccumulator = $floatAccumulator(2.7);
 
