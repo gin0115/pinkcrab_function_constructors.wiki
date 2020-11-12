@@ -120,7 +120,7 @@ $stringCompiler = Str\stringCompiler('Start Log:');
 $stringCompiler = $stringCompiler('Something happened. ');
 $stringCompiler = $stringCompiler('Something Else happened.');
 
-print_r($stringCompiler()); // ['Start Log:', 'Something happened.', 'Something Else happened.']
+print_r($stringCompiler()); // 'Start Log:Something happened. Something Else happened.'
 
 
 ```
