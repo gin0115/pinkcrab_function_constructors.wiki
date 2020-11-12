@@ -1,4 +1,4 @@
-# Arrays: Filter & Map
+# Arrays: Operations
 
 A selection of functions for working with arrays, including groupBy, flattenByN, chunk, column and more
 ___

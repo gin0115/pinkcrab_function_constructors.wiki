@@ -29,3 +29,4 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 * [Compilers](Compilers)
 * [Array | General](Array)
 * [Array | Filter/Map](Array_Filter_Map)
+* [Array | Operations](Array_Operations)
