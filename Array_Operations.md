@@ -45,7 +45,7 @@ Chunk any array into any sized sub arrays, useful for preparing batch processes.
  * @param int $count The max size of each chunk.
  * @param bool $preserveKeys Should inital keys be kept. Default false.
  * @return callable
- * @annoation : (array -> a) -> ( array -> array )
+ * @annoation : ( int -> bool ) -> ( array -> array )
  */
 function chunk(int $count, bool $preserveKeys = false): callable
 {
@@ -61,5 +61,34 @@ $names = ["James Smith", "Betty Jones", "Jane Power", "Rebecca Smith"];
 $inPairs = Arr\chunk(2);
 
 print_r($inPairs( $names )); //  [["James Smith", "Betty Jones"],["Jane Power", "Rebecca Smith]]
+
+```
+## column() : ( string -> string|null ) -> ( array -> array )
+**Lib\Arrays**
+
+Extract a column from an array, using an additional coloumn as a key if necessary.
+If an existing key is reused, the old value will be overwritten.
+
+```php 
+<?php 
+/**
+ * @param string $column Column to retirve.
+ * @param string $key Use column for assigning as the index. Defualts to numeric keys if null.
+ * @return callable
+ * @annoation : ( string -> string|null ) -> ( array -> array )
+ */
+function column(string $column, ?string $key = null): callable
+
+// Example
+$names = [
+        ['userRef' => 'smi2', 'name' => 'James Smith'], 
+        ['userRef' => 'jon4', 'name' => 'Betty Jones'], 
+        ['userRef' => 'pow1', 'name' => 'Jane Power'], 
+        ['userRef' => 'smi78', 'name' => 'Rebecca Smith']
+    ];
+
+$byUserRef = Arr\column('name', 'userRef');
+
+print_r($byUserRef( $names )); //  ['smi2' => 'James Smith, 'jon4' => 'Betty Jones, 'pow1' => 'Jane Power, 'smi78' => 'Rebecca Smith]
 
 ```
