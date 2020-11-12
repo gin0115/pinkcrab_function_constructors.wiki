@@ -7,6 +7,7 @@ These all work on the same premis, you start by inserting your intiali value. Yo
 If nothing OR null is passed into the callable, it will reutrn the contents. False is treated as false and doesnt return the contents.
 
 ## arrayCompiler()
+### : ( array -> ( a|null ) ) -> ( a|null )|array[a]
 **Lib\Arrays**
 
 Can be used with values of any type, apart from null.
@@ -53,7 +54,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
 
 
 ```diff
-+ : ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
++ : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
 ```
 ```php 
 <?php 
@@ -63,7 +64,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
  *
  * @param array $inital Sets up the inner value.
  * @return callable
- * @annoation : ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
+ * @annoation : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
  */
 function arrayCompilerTyped(callable $validator, array $inital = []): callable
 {
