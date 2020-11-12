@@ -4,17 +4,6 @@ We have a range of functions which can be used to compile arrays, string, accumu
 
 ## Array Compilers
 These all work on the same premis, you start by inserting your intiali value. You can then either add a new element or recall the current contents.
-
-```php
-<?php 
-$arrayCompiler = Arr\arrayCompiler(['First']);
-$arrayCompiler = $arrayCompiler('Second');
-$arrayCompiler = $arrayCompiler('Third');
-print_r($arrayCompiler()); // ['First', 'Second', 'Third']
-$arrayCompiler = $arrayCompiler('Fourth');
-print_r($arrayCompiler()); // ['First', 'Second', 'Third', 'Fourth]
-```
-
 If nothing OR null is passed into the callable, it will reutrn the contents. False is treated as false and doesnt return the contents.
 
 ## arrayCompiler()
