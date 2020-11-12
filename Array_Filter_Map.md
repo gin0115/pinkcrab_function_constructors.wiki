@@ -12,7 +12,7 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 /**
  * @param callable $callable The function to apply to the array.
  * @return callable
- * @annoation : ( (a -> bool) ) -> ( array[ab] ) -> array[a|null]
+ * @annoation : ( (a -> bool) ) -> array[ab] -> array[a|null]
  */
 function filter(callable $callable): callable
 {
@@ -68,7 +68,7 @@ print_r($isSmithOrJones( $names )); //  ["James Smith", "Betty Jones", "Rebecca 
 
 ```
 
-## filterAnd() : ( ...(a -> bool) ) -> array[ab] -> array[a|null]
+## filterAnd() : ( ...(a -> bool) ) ->  array[ab] -> array[a|null]
 **Lib\Arrays**
 
 The filterOr, filterAnd takes a collection of callbacks to create a custom filter. Unlike filterOr, this requires that all conditionals pass.
@@ -103,7 +103,7 @@ print_r($isSamAndPower( $names )); //  ["Sam Power"]
 
 ```
 
-## filterFirst() : (a -> bool) -> ( array[ab] ) -> a|null
+## filterFirst() : (a -> bool) -> array[ab] -> a|null
 **Lib\Arrays**
 
 Applies the filter passed to an array and returns the first value. The array must be sorted first, as fiterFirst() doenst do any sorting.
@@ -113,7 +113,7 @@ Applies the filter passed to an array and returns the first value. The array mus
 /**
  * @param callable $func
  * @return callable
- * @annoation : (a -> bool) -> ( array[ab] ) -> a|null
+ * @annoation : (a -> bool) -> array[ab] -> a|null
  */
 function filterFirst(callable $func): callable
 {
@@ -137,7 +137,7 @@ print_r($firstSmith( $names )); //  ["Sam Smith"]
 
 ```
 
-## filterLast() : (a -> bool) -> ( array[ab] ) -> a|null
+## filterLast() : (a -> bool) -> array[ab] -> a|null
 **Lib\Arrays**
 
 Like filter first, but returns the last element or null.
@@ -147,7 +147,7 @@ Like filter first, but returns the last element or null.
 /**
  * @param callable $func
  * @return callable
- * @annoation : (a -> bool) -> ( array[ab] ) -> a|null
+ * @annoation : (a -> bool) -> array[ab] -> a|null
  */
 function filterLast(callable $func): callable
 {
