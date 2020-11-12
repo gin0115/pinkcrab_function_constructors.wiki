@@ -63,6 +63,7 @@ $inPairs = Arr\chunk(2);
 print_r($inPairs( $names )); //  [["James Smith", "Betty Jones"],["Jane Power", "Rebecca Smith]]
 
 ```
+___
 ## column() : ( string -> string|null ) -> ( array -> array )
 **Lib\Arrays**
 
@@ -78,12 +79,57 @@ If an existing key is reused, the old value will be overwritten.
  * @annoation : ( string -> string|null ) -> ( array -> array )
  */
 function column(string $column, ?string $key = null): callable
+{
+    /**
+     * @param array $array
+     * @return array
+     */
+    return function (array $array) use ($column, $key): array
 
 // Example
 $names = [
         ['userRef' => 'smi2', 'name' => 'James Smith', 'accType' => 'reg', ....], 
         ['userRef' => 'jon4', 'name' => 'Betty Jones', 'accType' => 'reg', ....], 
-        ['userRef' => 'pow1', 'name' => 'Jane Power', 'accType' => 'reg', ....], 
+        ['userRef' => 'pow1', 'name' => 'Jane Power', 'accType' => 'staff', ....], 
+        ['userRef' => 'smi78', 'name' => 'Rebecca Smith', 'accType' => 'reg', ....]
+    ];
+
+$byUserRef = Arr\column('name', 'userRef');
+
+print_r($byUserRef( $names )); //  ['smi2' => 'James Smith, 'jon4' => 'Betty Jones, 'pow1' => 'Jane Power, 'smi78' => 'Rebecca Smith]
+
+```
+
+___
+## flattenByN() : ( int|null ) -> ( array -> array )
+**Lib\Arrays**
+
+Array flatten is probably one of the most common functions for arrays for developers and frameworks to introduce. flattenByN() takes the common array_flatten and gives the option to set the number of nodes to flatten to.
+
+**PLEASE NOTE THIS WILL REMOVE ALL KEYS FROM FLATTENED NODES**
+
+If you wish to apply a mapper to each node as its flattened, please see flatMap().
+
+```php 
+<?php 
+/**
+ * @param int|null $n Depth of nodes to flatten. If null will flatten to n
+ * @return callable
+ * @annoation : ( int|null ) -> ( array -> array )
+ */
+function flattenByN(?int $n = null): callable
+{
+    /**
+	 * @param array $array Array to flatten
+	 * @return array
+	 */
+	return function (array $array) use ($n): array
+
+// Example
+$names = [
+        ['userRef' => 'smi2', 'name' => 'James Smith', 'accType' => 'reg', ....], 
+        ['userRef' => 'jon4', 'name' => 'Betty Jones', 'accType' => 'reg', ....], 
+        ['userRef' => 'pow1', 'name' => 'Jane Power', 'accType' => 'staff', ....], 
         ['userRef' => 'smi78', 'name' => 'Rebecca Smith', 'accType' => 'reg', ....]
     ];
 
