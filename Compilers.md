@@ -13,7 +13,7 @@ Can be used with values of any type, apart from null.
 
 
 ```diff
-+ ( array -> ( a|null ) ) -> ( a|null )|array[a]
++ : ( array -> ( a|null ) ) -> ( a|null )|array[a]
 ```
 ```php 
 <?php 
@@ -53,7 +53,7 @@ Works like the regular arrayCompiler but requires an additiona validator functio
 
 
 ```diff
-+ ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
++ : ( () -> array -> ( a|null ) ) -> ( a|null )|array[a]
 ```
 ```php 
 <?php 
@@ -97,7 +97,7 @@ Like the Array compilers, these work by continously adding to the current to str
 Compiles a string from as many parts that are passed in.
 
 ```diff
-+ ( string -> ( string ) ) -> ( string )|string
++ : ( string -> ( string ) ) -> ( string )|string
 ```
 ```php 
 <?php 
@@ -126,4 +126,85 @@ $stringCompiler = $stringCompiler('Something Else happened.');
 print_r($stringCompiler()); // 'Start Log:Something happened. Something Else happened.'
 
 
+```
+
+
+# Numeric Accumulators
+If you need to accumulate a numbers, these will allow you an immutable accumulator that you can pass around and callout its values at any times. The accumulators all come in Int and Float types.
+
+## accumulatorInt()
+**Lib\Numbers**
+
+Adds the passed value and returns a callable holding the new total. Like the above compilers, passing nothing or null, will out the existing total.
+
+This will throw a TypeError if a none INT or Null value is passed.
+
+```diff
++ : ( int -> ( int ) ) -> ( int )|int
+```
+```php 
+<?php 
+/** 
+ * Used to accumulate integers
+ *
+ * @param int $initial
+ * @return callable
+ * @throws TypeError If not int or null passed.
+ * @annoation : ( int -> ( int ) ) -> ( int )|int
+ */
+function accumulatorInt(int $initial = 0): callable
+{
+    /**
+     * @param int|null $value
+     * @return callable|int
+     */
+}
+
+// Example
+$numAccumulartor = Str\accumulatorInt(0);
+$numAccumulartor = $numAccumulartor(1);
+$numAccumulartor = $numAccumulartor(2);
+
+print_r($numAccumulartor()); // 3
+```
+
+## accumulatorFloat()
+**Lib\Numbers**
+
+Like the accumulatorInt() but for floats only.
+
+This will throw a TypeError if a none FLOAT or Null value is passed.
+
+```diff
++ : ( float -> ( float ) ) -> ( float )|float
+```
+```php 
+<?php 
+/** 
+ * Used to accumulate floats
+ *
+ * @param float $initial
+ * @return callable
+ * @throws TypeError If not float or null passed.
+ * @annoation : ( float -> ( float ) ) -> ( float )|float
+ */
+function accumulatorFloat(float $initial = 0): callable
+{
+    /**
+     * @param float|null $value
+     * @return callable|float
+     */
+    return function (?float $value = null) use ($initial) {
+        if ($value) {
+            $initial += $value;
+        }
+        return $value ? accumulatorFloat($initial) : $initial;
+}
+
+// Example
+$floatAccumulator = Str\accumulatorInt(0.5);
+$floatAccumulator = $floatAccumulator(1.3);
+$floatAccumulator = $floatAccumulator(2.7);
+
+print_r($floatAccumulator()); // 4.5
 ```
