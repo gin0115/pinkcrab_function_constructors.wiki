@@ -27,3 +27,4 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 ```
 ## Pages
 * [Compilers](Compilers)
+* [Array | Filter/Map](Array_Filter_Map)
