@@ -44,7 +44,8 @@ $crazy = F\compose
 // Then we can call it
 print $crazy('HeLlO'); // "wELL IT HAD TO START SOMEWHERE, DIDNT IT? HELLO. HONESTLY THATS IT."
 
-print $crazy('Anything really can be passed, you can even used in a array map.'); // "wELL IT HAD TO START SOMEWHERE, DIDNT IT? Anything really can be passed, you can even used in a array map.. HONESTLY THATS IT."
+print $crazy('Anything really can be passed, you can even used in a array map.'); 
+// "wELL IT HAD TO START SOMEWHERE, DIDNT IT? Anything really can be passed, you can even used in a array map.. HONESTLY THATS IT."
 ```
 In this example we can turn any string|int|float into a 2 decimal point string (uses number_format), prepend the £ symbol and then wrap into a span. 
 
