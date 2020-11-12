@@ -218,26 +218,26 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 ```php 
 <?php 
 /**
- * @param callable $callable The function to apply to the array.
+ * @param callable $func Callback to apply to each element in array.
  * @return callable
  * @annoation : ( a -> b ) -> ( array[a] -> array[b] )
  */
-function filter(callable $callable): callable
+function map(callable $func): callable
 {
     /**
-     * @param array $source Array to filter
-     * @return array Filtered array.
-     */
-    return function (array $source) use ($callable): array
+	 * @param array $array The array to map
+	 * @return array
+	 */
+	return function (array $array) use ($func): array
 
 // Example
-$names = ["James Smith", "Betty Jones", "Sam Power", "Rebecca Smith"];
+$nums = [1,2,3,4,5];
 
 // Creating a custom filter function, using filterOr
-$isSmith = Arr\filter(Str\contains('Smith'));
+$addOne = Arr\map(fn($e) => $e + 1);
 
 
-print_r($isSmith( $names )); //  ["James Smith", "Rebecca Smith"]
+print_r( $addOne($nums) ); //  [2,3,4,5,6]
 
 ```
 ___
