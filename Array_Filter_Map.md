@@ -320,3 +320,63 @@ print_r( $mapWithStuff($names) ); //  [['name'=>'James, 'a'=>'foo_James', 'b'=>b
 
 ```
 ___
+
+## flatMap() : ( (array -> array) -> int|null ) -> ( array -> array )
+**Lib\Arrays**
+
+flatMap combines the flattenByN function and array map. Allowing each element to be run through the map function, as it is flattened.
+
+Like flattenByN, you can denote how many nodes deep you want to flatten. This allows for taking arrays of associated meta data and return back a mapped array.
+Any duplicated keys, will be overwritten by the next value with the same key. See flattenByN docs for more details.
+
+**PLEASE NOTE ALL KEYS ARE LOST WHEN USING THIS**
+
+```php 
+<?php 
+/**
+ * @param callable $function The function to map the element. (Will no be called if resolves to array)
+ * @param int|null $n Depth of nodes to flatten. If null will flatten to n
+ * @return callable{
+ * @annoation : ( (array -> array) -> int|null ) -> ( array -> array )
+ */
+function flatMap(callable $function, ?int $n = null): callable
+
+// Imagine this is a list of term ids for a various taxonomies, for each post.
+$categories = [
+        1232 => [ [12,345,675], [342,65745,8656] ],
+        478 => [ [32,534,5645], [232,4543,4534] ],
+        456 => [ [3423,89,32423], [5645,897,546] ],
+        ];
+
+// Lets extract just an array of term ids.
+$extractTermIds = Arr\flatMap(
+    function($e){
+        // If we have an int, run through some function, else return as is.
+        // This will still pass arrays through.
+        return is_int($e) ? get_term($e) : $e;
+    },
+    2 // We need to go 2 layer deep to get our ids.
+);
+
+
+print_r( $mapWithStuff($names) ); 
+/**
+ * [[term_id => 12, name => 'Bikes'], [term_id => 345, name => 'Sunglasses'],....]
+ */
+```
+
+```php 
+<?php
+
+The above example would yeild a array or arrays if we only went 1 node deeps
+$extractTermIds = Arr\flatMap(
+    function($e){ return is_int($e) ? get_term($e) : $e; },
+    1
+);
+print_r( $mapWithStuff($names) ); 
+// [ [12,345,675], [342,65745,8656], [32,534,5645], [232,4543,4534], .... ]
+
+
+```
+
+___
