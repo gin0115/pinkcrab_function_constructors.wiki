@@ -2,7 +2,7 @@
 
 A selection of functions for working with arrays, including groupBy, flattenByN, chunk, column and more
 ___
-## filter() : ( a -> bool ) -> ( array[a|b] -> array[a|empty] )
+## groupBy() : (array -> a) -> ( array -> array )
 **Lib\Arrays**
 
 Just acts as wrapper for array_filter allowing for partial application and currying.
