@@ -126,15 +126,18 @@ function flattenByN(?int $n = null): callable
 	return function (array $array) use ($n): array
 
 // Example
-$names = [
-        ['userRef' => 'smi2', 'name' => 'James Smith', 'accType' => 'reg', ....], 
-        ['userRef' => 'jon4', 'name' => 'Betty Jones', 'accType' => 'reg', ....], 
-        ['userRef' => 'pow1', 'name' => 'Jane Power', 'accType' => 'staff', ....], 
-        ['userRef' => 'smi78', 'name' => 'Rebecca Smith', 'accType' => 'reg', ....]
-    ];
+$example = [
+    [1],[2,3],[[4]],[5,6,[7,[[[8]]],[9]]]
+];
 
-$byUserRef = Arr\column('name', 'userRef');
+$depth1 = Arr\flattenByN(1);
+$depth2 = Arr\flattenByN(2);
+$depth3 = Arr\flattenByN(3);
+$depthN = Arr\flattenByN();
 
-print_r($byUserRef( $names )); //  ['smi2' => 'James Smith, 'jon4' => 'Betty Jones, 'pow1' => 'Jane Power, 'smi78' => 'Rebecca Smith]
+print_r($depth1( $example )); //  [1,2,3,[4],5,6,[7,[[[8]]],[9]]]
+print_r($depth2( $example )); //  [1,2,3,4,5,6,7,[[[8]]],[9]]
+print_r($depth3( $example )); //  [1,2,3,4,5,6,7,[[8]],9]
+print_r($depthN( $example )); //  [1,2,3,4,5,6,7,8,9]
 
 ```
