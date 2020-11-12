@@ -12,7 +12,7 @@ Pushes an item to the head(start) of an array.
 /**
  * @param array $array
  * @return callable
- * @annotaion: array[a] -> ( b -> array[a,b] )
+ * @annotaion: array[a] -> ( b -> array[b,a] )
  */
 function pushHead(array $array): callable
 {
@@ -35,7 +35,7 @@ print_r($addToMe(0)); //  [0,1,2,3,4,5,6]
 
 ```
 
-## pushTail() : array[a] -> ( b -> array[b,a] )
+## pushTail() : array[a] -> ( b -> array[a,b] )
 **Lib\Arrays**
 
 Pushes an item to the tail(end) of an array.
@@ -45,7 +45,7 @@ Pushes an item to the tail(end) of an array.
 /**
  * @param array $array
  * @return callable
- * @annotaion: array[a] -> ( b -> array[b,a] )
+ * @annotaion: array[a] -> ( b -> array[a,b] )
  */
 function pushTail(array $array): callable
 {
