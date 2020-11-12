@@ -89,11 +89,12 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 ```
 
 # String Compilers
+Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
 
 ## stringCompiler()
 **Lib\Strings**
 
-Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
+Compiles a string from as many parts that are passed in.
 
 ```diff
 + ( string ) -> ( string )|string
