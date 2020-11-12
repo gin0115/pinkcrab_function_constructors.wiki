@@ -1,0 +1,36 @@
+# Arrays: General Functions
+
+A selection of general functions for working with arrays.
+
+## pushHead() : array[a] -> ( b -> array[b,a] )
+**Lib\Arrays**
+
+Pushes an item to the head of an array.
+
+```php 
+<?php 
+/**
+ * @param array $array
+ * @return callable
+ * @annotaion: array[a] -> ( b -> array[b,a] )
+ */
+function pushHead(array $array): callable
+{
+    /**
+     * @param mixed $value Adds value start of array.
+     * @return array New array with value on head.
+     */
+    return function ($value) use ($array): array
+
+// Example
+$nums = [2,3,4,5,6];
+
+// This can either be used via currying.
+$nums = Arr\pushHead($nums)(1);
+print_r($nums); //  [1,2,3,4,5,6]
+
+// Or as a custom function.
+$addToMe = Arr\pushHead($nums);
+print_r($addToMe(0)); //  [0,1,2,3,4,5,6]
+
+```
