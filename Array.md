@@ -1,7 +1,7 @@
 # Arrays: General Functions
 
 A selection of general functions for working with arrays.
-
+___
 ## pushHead() : array[a] -> ( b -> array[b,a] )
 **Lib\Arrays**
 
@@ -34,7 +34,7 @@ $addToMe = Arr\pushHead($nums);
 print_r( $addToMe(0) ); //  [0,1,2,3,4,5,6]
 
 ```
-
+___
 ## pushTail() : array[a] -> ( b -> array[a,b] )
 **Lib\Arrays**
 
@@ -67,7 +67,7 @@ $addToMe = Arr\pushTail($nums);
 print_r( $addToMe(8) ); //  [2,3,4,5,6,7,8]
 
 ```
-
+___
 ## head() : array[a,b] -> a|null
 **Lib\Arrays**
 
@@ -88,7 +88,7 @@ print_r( Arr\head($nums) ); //  2
 
 print_r( Arr\head([]) ); //  null
 ```
-
+___
 ## tail() : array[a,b] -> a|null
 **Lib\Arrays**
 
