@@ -85,3 +85,38 @@ $arrayCompiler = $arrayCompiler(true);
 print_r($arrayCompiler()); // ['First', 'Second', 'Third']
 
 ```
+
+## String Compilers
+Like the Array compilers, these work by continously adding to the current to string. Really useful for passing a logger around your codebase as a variable until they are needed.
+
+```diff
++ fn(string) -> fn(string)|string
+```
+```php 
+<?php 
+/**
+ * Creates a callable for compiling a string.
+ *
+ * @param string $initial
+ * @return callable
+ * @throws TypeError If not string.
+ * @annoation : fn(string) -> fn(string)|string
+ */
+function stringCompiler(string $initial = ''): callable
+{
+    /**
+     * @param string|null $value
+     * @return callable|string
+     */
+    return function (?string $value = null) use ($initial) {
+}
+
+// Example
+$stringCompiler = Str\stringCompiler('Start Log:');
+$stringCompiler = $stringCompiler('Something happened. ');
+$stringCompiler = $stringCompiler('Something Else happened.');
+
+print_r($stringCompiler()); // ['Start Log:', 'Something happened.', 'Something Else happened.']
+
+
+```
