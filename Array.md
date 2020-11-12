@@ -31,7 +31,7 @@ print_r($nums); //  [1,2,3,4,5,6]
 
 // Or as a custom function.
 $addToMe = Arr\pushHead($nums);
-print_r($addToMe(0)); //  [0,1,2,3,4,5,6]
+print_r( $addToMe(0) ); //  [0,1,2,3,4,5,6]
 
 ```
 
@@ -64,7 +64,7 @@ print_r($nums); //  [2,3,4,5,6,7]
 
 // Or as a custom function.
 $addToMe = Arr\pushTail($nums);
-print_r($addToMe(8)); //  [2,3,4,5,6,7,8]
+print_r( $addToMe(8) ); //  [2,3,4,5,6,7,8]
 
 ```
 
@@ -84,9 +84,9 @@ function head(array $array): mixed
 
 // Example
 $nums = [2,3,4,5,6];
-print_r( Arr\head($nums)); //  2
+print_r( Arr\head($nums) ); //  2
 
-print_r( Arr\head([])); //  null
+print_r( Arr\head([]) ); //  null
 ```
 
 ## tail() : array[a,b] -> a|null
@@ -105,7 +105,7 @@ function tail(array $array): mixed
 
 // Example
 $nums = [2,3,4,5,6];
-print_r( Arr\tail($nums)); //  6
+print_r( Arr\tail($nums) ); //  6
 
-print_r( Arr\tail([])); //  null
+print_r( Arr\tail([]) ); //  null
 ```
