@@ -108,7 +108,7 @@ function stringCompiler(string $initial = ''): callable
      * @param string|null $value
      * @return callable|string
      */
-    return function (?string $value = null) use ($initial) {
+    return function (?string $value = null) use ($initial): callable|string {
 }
 
 // Example
