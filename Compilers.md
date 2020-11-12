@@ -19,10 +19,13 @@ If nothing OR null is passed into the callable, it will reutrn the contents. Fal
 
 ## arrayCompiler()
 **Lib\Arrays**
+
+Can be used with values of any type, apart from null.
+
+
 ```diff
 + ( array -> fn(a) ) -> fn(a) -> fn(a)|array[a]
 ```
-Can be used with values of any type, apart from null.
 ```php 
 <?php 
 /**
