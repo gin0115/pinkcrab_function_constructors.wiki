@@ -241,3 +241,32 @@ print_r( $addOne($nums) ); //  [2,3,4,5,6]
 
 ```
 ___
+## mapKey() : ( a -> b ) -> ( array -> array )
+**Lib\Arrays**
+
+Just acts as wrapper for array_filter allowing for partial application and currying.
+
+```php 
+<?php 
+/**
+ * @param callable $func
+ * @return callable{
+ * @annoation : ( a -> b ) -> ( array -> array )
+ */
+function mapKey(callable $func): callable
+{
+    return function (array $array) use ($func): array
+
+// Example
+$data = [ 'a'=>1,'b'=>2,'c'=>3 ];
+
+// If they key is a, make it b
+$makeAs_Bs = Arr\mapKey(function($e){
+    return $e === 'a' ? 'b' : $e;
+});
+
+
+print_r( $makeAs_Bs($data) ); //  ['b'=>2,'c'=>3]
+
+```
+___
