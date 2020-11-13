@@ -102,11 +102,12 @@ $links = [
     ['url' => 'www.ww.d', 'text' => 'Bravo'],
 ];
 foreach($links as $link){
+    // By using the 2nd parameter, we can set links to open in a new window (or any other target)
     print( 
-        Str\asUrl( $link['url'] )( $link['text'] ) 
+        Str\asUrl( $link['url'], '_blank' )( $link['text'] ) 
     );
 }
-// <a href='www.ww.w'>Alpha</a> <a href='www.ww.d'>Bravo</a>
+// <a href='www.ww.w' target='_blank'>Alpha</a> <a href='www.ww.d' target='_blank'>Bravo</a>
 
 ```
 ___
