@@ -57,13 +57,13 @@ function tagWrap(string $openingTag, ?string $closingTag = null): callable
 $pTag = Str\wrapTav('p');
 print_r($pTag('This is a paragraph')); //  <p>This is a paragraph</p>
 
-$divItemTag = Str\wrapTav('div class="item"', 'div);
+$divItemTag = Str\wrapTav('div class="item"', 'div');
 print_r($divItemTag('DIV')); //  <div class="item">DIV</div>
 
 // Course as with all of these function, we can chain them using pipe or compose.
 print_r(F\pipe(
     Str\wrapTav('p'),
-    Str\wrapTav('div class="item"', 'div);
+    Str\wrapTav('div class="item"', 'div');
 )('Hello World'));
 // <div class="item"><p>Hello World</p></div>
 
