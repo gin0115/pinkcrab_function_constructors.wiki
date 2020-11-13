@@ -152,20 +152,18 @@ Using the intial function that messed with a string, we will add in one which re
 
 ```php 
 <?php 
-$defInt = F\composeTypeSafe
+$someMaths = F\composeTypeSafe
     ( 'is_int'
-    , Str\append(' Honestly thats it.')
-    , F\always(null)
-    , Str\prepend('Well it had to start somewhere, didnt it? ')
-    , 'strtoupper'
-    , 'lcfirst'
+    , Num\sumInt(12) // Add 12
+    , Num\multiplyInt(4) // Times 4
+    , Num\subtractInt(7) // Subtract 7
     );
 
-// If we created the above with composeSafe
-print $crazySafe('HeLlO'); // null
+// We can then use this function like so.
+print $someMaths(7); // 69 (7 + 12 = 19, 19 * 4 = 76, 76 - 7 = 69!)
 
-// But if we just use compose
-print $crazy('HeLlO');//TypeError: Argument 1 passed to ..Strings\{closure}() must be of the type string, null given
+print $someMaths(7.5); // Null as float not int.
+
 
 ```
 While it doesnt help with type mismatches, it does make some operations a little safer. Although you can catch errors with just compose()
