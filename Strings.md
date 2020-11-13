@@ -110,6 +110,7 @@ foreach($links as $link){
 // <a href='www.ww.w' target='_blank'>Alpha</a> <a href='www.ww.d' target='_blank'>Bravo</a>
 
 ```
+*If you need to add more attributes to the link, please consider using the tagWrap function*
 ___
 ## prepend() : ( string ) -> ( string -> string )
 **Lib\Strings**
