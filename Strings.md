@@ -67,7 +67,7 @@ print_r(
         , Str\tagWrap('div class="item"', 'div')
     )
     ('Hello World')
-);
-// <div class="item"><p>Hello World</p></div>
+);// <div class="item"><p>Hello World</p></div>
+
 
 ```
