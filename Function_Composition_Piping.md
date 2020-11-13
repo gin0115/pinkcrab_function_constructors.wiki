@@ -148,7 +148,7 @@ function composeTypeSafe(callable $validator, callable ...$callables): callable
 ```
 **Examples**
 
-Using the intial function that messed with a string, we will add in one which returns null.
+Here we can ensure that our function will only every work with and return a integer, if anything attempts to return anything else, it will just bail and return null.
 
 ```php 
 <?php 
@@ -164,6 +164,40 @@ print $someMaths(7); // 69 (7 + 12 = 19, 19 * 4 = 76, 76 - 7 = 69!)
 
 print $someMaths(7.5); // Null as float not int.
 
-
 ```
-While it doesnt help with type mismatches, it does make some operations a little safer. Although you can catch errors with just compose()
+Obviously this makes it harder at times to compose complex funtions where we are extracting values from objects and manipulating them, it does allow for very safe mathmatical and string based operations.
+
+___
+## pipe() : (...(a -> b)) -> ( a -> b )
+**Lib\General**
+
+This acts as an alias for compose() and does nothing different, but sometimes makes more syntacitcal sense, depending on how you are using the function. All the example above, we created a function and use it later. Thanks to currying we can do all this in one go, which is more akin to piping than functional composition (even though the process is very similar).
+
+The standard pipe works left to right or top to bottom, depending how you strucuture it.
+```php 
+<?php 
+print F\pipe( Num\sumInt(12), Num\multiplyInt(4), Num\subtractInt(7))(7);
+// Like above this would print 69 to the screen. 
+```
+
+___
+## pipeR() : (...( b -> a )) -> ( a -> b )
+**Lib\General**
+
+pipeR() may seem a little odd if you have no worked with functional languages before, but in essense what it does is reverse the flow of the passed functions. So they read right to left or bottom to top.
+
+Using the example (again) from above, we would write this as 
+```php 
+<?php 
+print F\pipe
+    ( Num\subtractInt(7)
+    , Num\multiplyInt(4)
+    , Num\sumInt(12)
+    )(7); // = 69
+
+
+// It may seem odd, but would allow third(second(first())) to be written as 
+F\pipeR('third','second','first');
+// Or
+F\pipe('first', 'second', 'third');
+```
