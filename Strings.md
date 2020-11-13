@@ -258,4 +258,16 @@ print_r($accountAB('AB1243423')); // TRUE
 print_r($accountAB('ABG767668')); // TRUE
 print_r($accountAB('ADB453453')); // FALSE
 
+// We can make this more flexible using the C\anyTrue() function from the Comparissons libray.
+
+$accountAB_CD_RF = C\anyTrue(
+    Str\startsWith('AB'),
+    Str\startsWith('CD'),
+    Str\startsWith('RF')
+);
+print_r($accountAB_CD_RF('AB1243423')); // TRUE
+print_r($accountAB_CD_RF('CD1243423')); // TRUE
+print_r($accountAB_CD_RF('DR1243423')); // FALSE
+print_r($accountAB_CD_RF('RF1243423')); // TRUE
+
 ```
