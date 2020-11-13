@@ -61,10 +61,13 @@ $divItemTag = Str\tagWrap('div class="item"', 'div');
 print_r($divItemTag('DIV')); //  <div class="item">DIV</div>
 
 // Course as with all of these function, we can chain them using pipe or compose.
-print_r(F\pipe(
-    Str\tagWrap('p'),
-    Str\tagWrap('div class="item"', 'div');
-)('Hello World'));
+print_r(
+    F\pipe
+        ( Str\tagWrap('p')
+        , Str\tagWrap('div class="item"', 'div')
+    )
+    ('Hello World')
+);
 // <div class="item"><p>Hello World</p></div>
 
 ```
