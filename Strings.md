@@ -199,7 +199,6 @@ $redactedString = $redactMyName($string);
 // "Redacted Name was doing something and then Redacted Name did something else."
 
 ```
-
 ___
 ## replaceWith() : ( string -> string ) -> ( string -> stirng )
 **Lib\Strings**
@@ -228,5 +227,35 @@ $redactMyName = Str\replaceWith('My Name', '__Redacted_Name__');
 $string = "My Name was doing something and then My Name did something else.";
 $redactedString = $redactMyName($string);
 // "__Redacted_Name__ was doing something and then __Redacted_Name__ did something else."
+
+```
+
+___
+## startsWith() : ( string ) -> ( string -> bool )
+**Lib\Strings**
+
+Checks if a string starts with a defined sub string.
+
+```php 
+<?php 
+/**
+ * @param string $find The value to look for.
+ * @return callable
+ * @annotation : ( string ) -> ( string -> bool )
+ */
+function startsWith(string $find): callable
+{
+    /**
+     * @param string $source
+     * @return bool
+     */
+    return function (string $source) use ($find): bool
+
+// Example
+$accountAB = Str\startsWith('AB');
+
+print_r($accountAB('AB1243423')); // TRUE
+print_r($accountAB('ABG767668')); // TRUE
+print_r($accountAB('ADB453453')); // FALSE
 
 ```
