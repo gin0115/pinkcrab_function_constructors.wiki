@@ -164,7 +164,6 @@ print_r($addUnderscores('Name')); // Name__
 print_r($addUnderscores('Stuff')); // Stuff__
 
 ```
-
 ___
 ## findToReplace() : ( string ) -> ( string ) -> ( string -> stirng )
 **Lib\Strings**
@@ -198,5 +197,36 @@ $redactMyName = $findMyName('Redacted Name');
 $string = "My Name was doing something and then My Name did something else.";
 $redactedString = $redactMyName($string);
 // "Redacted Name was doing something and then Redacted Name did something else."
+
+```
+
+___
+## replaceWith() : ( string -> string ) -> ( string -> stirng )
+**Lib\Strings**
+
+A simpler version of findToReplace, where we set the find and replace value upfront. 
+
+```php 
+<?php 
+/**
+ * @param stirng  $find
+ * @param stirng  $replace
+ * @return callable
+ * @annotation : ( string -> string ) -> ( string -> stirng )
+ */
+function replaceWith(string $find, string $replace): callable
+{
+    /**
+     * @param string $source
+     * @return string
+     */
+    return function ($source) use ($find, $replace): string
+
+// Example
+$redactMyName = Str\replaceWith('My Name', '__Redacted_Name__');
+
+$string = "My Name was doing something and then My Name did something else.";
+$redactedString = $redactMyName($string);
+// "__Redacted_Name__ was doing something and then __Redacted_Name__ did something else."
 
 ```
