@@ -181,7 +181,7 @@ print F\pipe( Num\sumInt(12), Num\multiplyInt(4), Num\subtractInt(7))(7);
 ```
 
 ___
-## pipeR() : (...( b -> a )) -> ( a -> b )
+## pipeR() : (...( a -> b )) -> ( a -> b )
 **Lib\General**
 
 pipeR() may seem a little odd if you have no worked with functional languages before, but in essense what it does is reverse the flow of the passed functions. So they read right to left or bottom to top.
@@ -189,7 +189,7 @@ pipeR() may seem a little odd if you have no worked with functional languages be
 Using the example (again) from above, we would write this as 
 ```php 
 <?php 
-print F\pipe
+print F\pipeR
     ( Num\subtractInt(7)
     , Num\multiplyInt(4)
     , Num\sumInt(12)

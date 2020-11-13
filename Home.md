@@ -27,7 +27,7 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 ```
 ## Pages
 * [Compilers](Compilers)
-* [Composition & Pipings](Function_Composition_Piping)
+* [Composition & Piping](Function_Composition_Piping)
 * [Array | General](Array)
 * [Array | Filter/Map](Array_Filter_Map)
 * [Array | Operations](Array_Operations)
