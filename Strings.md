@@ -71,6 +71,45 @@ print_r(
 
 ```
 ___
+## asUrl() : ( string -> string|null ) -> ( string -> string )
+**Lib\Strings**
+
+Very similar to how tagWrap works, but set more for creating <a> links.
+
+```php 
+<?php 
+/**
+ * @param string $url
+ * @param string|null $target
+ * @return callable
+ * @annotation : ( string -> string|null ) -> ( string -> string )
+ */
+function asUrl(string $url, ?string $target = null): callable
+{
+    /**
+     * @param string $string
+     * @return string
+     */
+    return function (string $string) use ($url, $target): string
+
+$allTheSameLink = Str\asUrl('https://url.tld');
+print($allTheSameLink('Home')); // <a href='https://url.tld'>Home</a>
+print($allTheSameLink('Contact')); // <a href='https://url.tld'>Contact</a>
+
+// If you wanted to use this more dynamically.
+$links = [
+    ['url' => 'www.ww.w', 'text' => 'Alpha'],
+    ['url' => 'www.ww.d', 'text' => 'Bravo'],
+];
+foreach($links as $link){
+    print( 
+        Str\asUrl( $link['url'] )( $link['text'] ) 
+    );
+}
+// <a href='www.ww.w'>Alpha</a> <a href='www.ww.d'>Bravo</a>
+
+```
+___
 ## prepend() : ( string ) -> ( string -> string )
 **Lib\Strings**
 
@@ -79,7 +118,7 @@ Prepend lets us define a fixed value, which can then be prepended onto any value
 ```php 
 <?php 
 /**
- * @param string $append
+ * @param string $prepend
  * @return callable
  * @annotation : ( string ) -> ( string -> string )
  */
@@ -94,5 +133,32 @@ function prepend(string $prepend): callable
 $addUnderscores = Str\prepend('__');
 print_r($addUnderscores('Name')); // __Name
 print_r($addUnderscores('Stuff')); // __Stuff
+
+```
+
+___
+## append() : ( string ) -> ( string -> string )
+**Lib\Strings**
+
+Prepend lets us define a fixed value, which can then be prepended onto any values we wish.
+
+```php 
+<?php 
+/**
+ * @param string $append
+ * @return callable
+ * @annotation : ( string ) -> ( string -> string )
+ */
+function append(string $append): callable
+{
+    /**
+     * @param string $string
+     * @return string
+     */
+    return function (string $string) use ($append): string
+
+$addUnderscores = Str\append('__');
+print_r($addUnderscores('Name')); // Name__
+print_r($addUnderscores('Stuff')); // Stuff__
 
 ```
