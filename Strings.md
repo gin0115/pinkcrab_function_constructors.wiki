@@ -164,3 +164,39 @@ print_r($addUnderscores('Name')); // Name__
 print_r($addUnderscores('Stuff')); // Stuff__
 
 ```
+
+___
+## findToReplace() : ( string ) -> ( string ) -> ( string -> stirng )
+**Lib\Strings**
+
+Most of the partial application functions we have are only 2 steps, but this requires 3. This more verbose findToReplace function allows the values to be dynamically generated at different parts of an execution, by passing the partially resolved function around.
+
+```php 
+<?php 
+/**
+ * @param stirng  $find Value to look for
+ * @return callable
+ * @annotation : ( string ) -> ( string ) -> ( string -> stirng )
+ */
+function findToReplace(string $find): callable
+    /**
+     * @param string $replace value to replace with
+     * @return callable
+     */
+    return function (string $replace) use ($find): callable
+        /**
+         * @param string $subject String to carry out find and replace.
+         * @return string
+         */
+        return function ($subject) use ($find, $replace): string
+
+// Example
+$findMyName = Str\findToReplace('My Name');
+
+$redactMyName = $findMyName('Redacted Name');
+
+$string = "My Name was doing something and then My Name did something else.";
+$redactedString = $redactMyName($string);
+// "Redacted Name was doing something and then Redacted Name did something else."
+
+```
