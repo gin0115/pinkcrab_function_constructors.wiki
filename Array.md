@@ -2,7 +2,7 @@
 
 A selection of general functions for working with arrays.
 ___
-## pushHead() : array[a] -> ( b -> array[b,a] )
+## pushHead() : ( array[a] ) -> ( b -> array[b,a] )
 **Lib\Arrays**
 
 Pushes an item to the head(start) of an array.
@@ -12,7 +12,7 @@ Pushes an item to the head(start) of an array.
 /**
  * @param array $array
  * @return callable
- * @annotaion: array[a] -> ( b -> array[b,a] )
+ * @annotaion: ( array[a] ) -> ( b -> array[b,a] )
  */
 function pushHead(array $array): callable
 {
