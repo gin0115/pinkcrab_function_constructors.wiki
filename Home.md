@@ -4,6 +4,8 @@ This is a libary of functions to make doing Functional operations with the stand
 
 Most of the functions in the libary can eithe be used to create a function, or can themselves be used as directly callable fucntions, by using currying.
 
+Before reading the rest of these docs, have a quicl look at our [annoations page](Annotations), if you are not familiar with **Elm-esq Type Annotations**
+
 ```php 
 <?php 
 $names = ["James Smith", "Betty Jones", "Sam Power", "Rebecca Smith"];
@@ -26,9 +28,11 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 
 ```
 ## Pages
+* [Annoations](Annotations)
 * [Compilers](Compilers)
 * [Composition & Piping](Function_Composition_Piping)
 * [Array | General](Array)
 * [Array | Filter/Map](Array_Filter_Map)
 * [Array | Operations](Array_Operations)
 * [Strings](Strings)
+* [Strings | Formatting](Strings/Formatting)

@@ -1,0 +1,117 @@
+# Strings : Formatting
+
+**Strings** > [Formatting](Formatting) | [Contains/Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate)
+
+A selection of functions for working with strings.
+___
+## wrap() : string -> string|null -> ( string -> string )
+**Lib\Strings**
+
+Wraps a string in either the same value either side or with different strings. Can be used to add quotes or wrap in none html tags (markdown etc)
+
+```php 
+<?php 
+/**
+ * String -> String|Null -> ( String -> String )
+ *
+ * @param string $opening
+ * @param string|null $closing
+ * @return callable
+ * @annotation : 
+ */
+function wrap(string $opening, ?string $closing = null): callable
+{
+    /**
+     * @param string $string
+     * @return string
+     */
+    return function (string $string) use ($opening, $closing): string
+
+// Wrap same on both ends
+$wrapInQuotes = Str\wrap('"');
+print_r($wrapInQuotes('HI')); //  "HI"
+
+// Wrap differently front and back.
+$wrapInRandomness = Str\wrap('dgsdgsdgsdgs', 'ieuytioweutrioweut');
+print_r($wrapInRandomness('HI')); //  dgsdgsdgsdgsHIieuytioweutrioweut
+
+```
+___
+## tagWrap() : ( string -> string|null ) -> ( string -> string )
+**Lib\Strings**
+
+Works pretty much the same wrap() but is more aimed at producing HTML/XML. Opening and Closing are themselve wrapped in <> tags. This allows the easy production of either simple or complex HTML markup.
+
+```php 
+<?php 
+/**
+ * @param string $openingTag
+ * @param string|null $closingTag
+ * @return callable
+ * @annotation : ( string -> string|null ) -> ( string -> string )
+ */
+function tagWrap(string $openingTag, ?string $closingTag = null): callable
+{
+    /**
+     * @param string $string
+     * @return string
+     */
+    return function (string $string) use ($openingTag, $closingTag): string
+
+$pTag = Str\tagWrap('p');
+print_r($pTag('This is a paragraph')); //  <p>This is a paragraph</p>
+
+$divItemTag = Str\tagWrap('div class="item"', 'div');
+print_r($divItemTag('DIV')); //  <div class="item">DIV</div>
+
+// Course as with all of these function, we can chain them using pipe or compose.
+print_r(
+    F\pipe
+        ( Str\tagWrap('p')
+        , Str\tagWrap('div class="item"', 'div')
+        )
+    ('Hello World')
+);// <div class="item"><p>Hello World</p></div>
+
+```
+___
+## asUrl() : ( string -> string|null ) -> ( string -> string )
+**Lib\Strings**
+
+Very similar to how tagWrap works, but set more for creating <a> links.
+
+```php 
+<?php 
+/**
+ * @param string $url
+ * @param string|null $target
+ * @return callable
+ * @annotation : ( string -> string|null ) -> ( string -> string )
+ */
+function asUrl(string $url, ?string $target = null): callable
+{
+    /**
+     * @param string $string
+     * @return string
+     */
+    return function (string $string) use ($url, $target): string
+
+$allTheSameLink = Str\asUrl('https://url.tld');
+print($allTheSameLink('Home')); // <a href='https://url.tld'>Home</a>
+print($allTheSameLink('Contact')); // <a href='https://url.tld'>Contact</a>
+
+// If you wanted to use this more dynamically.
+$links = [
+    ['url' => 'www.ww.w', 'text' => 'Alpha'],
+    ['url' => 'www.ww.d', 'text' => 'Bravo'],
+];
+foreach($links as $link){
+    // By using the 2nd parameter, we can set links to open in a new window (or any other target)
+    print( 
+        Str\asUrl( $link['url'], '_blank' )( $link['text'] ) 
+    );
+}
+// <a href='www.ww.w' target='_blank'>Alpha</a> <a href='www.ww.d' target='_blank'>Bravo</a>
+
+```
+*If you need to add more attributes to the link, please consider using the tagWrap function*
