@@ -39,7 +39,7 @@ $redactedString = $redactMyName($string);
 // "Redacted Name was doing something and then Redacted Name did something else."
 ```
 ___
-## replaceWith() : ( string -> string ) -> ( string -> stirng )
+## replaceWith() : string -> string -> ( string -> stirng )
 **Lib\Strings**
 
 A simpler version of findToReplace, where we set the find and replace value upfront. 
@@ -47,10 +47,12 @@ A simpler version of findToReplace, where we set the find and replace value upfr
 ```php 
 <?php 
 /**
+ *
+ * String -> String -> ( String -> Stirng )
+ *
  * @param stirng  $find
  * @param stirng  $replace
  * @return callable
- * @annotation : ( string -> string ) -> ( string -> stirng )
  */
 function replaceWith(string $find, string $replace): callable
     /**
