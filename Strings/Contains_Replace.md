@@ -26,16 +26,17 @@ function findToReplace(string $find): callable
          * @return string
          */
         return function ($subject) use ($find, $replace): string
+```
+Example
+```php 
+<?php 
 
-// Example
 $findMyName = Str\findToReplace('My Name');
-
 $redactMyName = $findMyName('Redacted Name');
 
 $string = "My Name was doing something and then My Name did something else.";
 $redactedString = $redactMyName($string);
 // "Redacted Name was doing something and then Redacted Name did something else."
-
 ```
 ___
 ## replaceWith() : ( string -> string ) -> ( string -> stirng )
@@ -52,14 +53,16 @@ A simpler version of findToReplace, where we set the find and replace value upfr
  * @annotation : ( string -> string ) -> ( string -> stirng )
  */
 function replaceWith(string $find, string $replace): callable
-{
     /**
      * @param string $source
      * @return string
      */
     return function ($source) use ($find, $replace): string
+```
+Example
+```php 
+<?php 
 
-// Example
 $redactMyName = Str\replaceWith('My Name', '__Redacted_Name__');
 
 $string = "My Name was doing something and then My Name did something else.";
@@ -85,14 +88,17 @@ Checks if a string starts with a defined sub string.
  * @annotation : 
  */
 function startsWith(string $find): callable
-{
     /**
      * @param string $source
      * @return bool
      */
     return function (string $source) use ($find): bool
+```
+Example
+```php 
+<?php 
 
-// Example
+// Find all accounts starting with AB.
 $accountAB = Str\startsWith('AB');
 
 print_r($accountAB('AB1243423')); // TRUE
@@ -129,7 +135,6 @@ Checks if a string ends with a defined sub string.
  * @return callable
  */
 function endsWith(string $find): callable
-{
     /**
      * @param string $source
      * @return bool
