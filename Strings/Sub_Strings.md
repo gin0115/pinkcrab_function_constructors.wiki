@@ -30,6 +30,8 @@ function replaceSubString(
      */
     return function (string $string) use ($replace, $offset, $length): string
 
+// Example 
+
 $atStart = Str\replaceSubString('PHP');
 $startAt10 = Str\replaceSubString('PHP', 10);
 $startAt10For5 = Str\replaceSubString('PHP', 10, 5);
