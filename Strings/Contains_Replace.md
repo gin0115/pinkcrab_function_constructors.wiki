@@ -1,6 +1,6 @@
 # Strings : Contains & Replace
 
-**Strings** > [Formatting](Formatting) | [Contains/Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate)
+**Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 ___
 ## findToReplace() : ( string ) -> ( string ) -> ( string -> stirng )
