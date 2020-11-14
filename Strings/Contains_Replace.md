@@ -69,7 +69,7 @@ $redactedString = $redactMyName($string);
 ```
 
 ___
-## startsWith() : ( string ) -> ( string -> bool )
+## startsWith() : string -> ( string -> bool )
 **Lib\Strings**
 
 Checks if a string starts with a defined sub string.
@@ -77,9 +77,12 @@ Checks if a string starts with a defined sub string.
 ```php 
 <?php 
 /**
+ *
+ * String -> ( String -> Bool )
+ *
  * @param string $find The value to look for.
  * @return callable
- * @annotation : ( string ) -> ( string -> bool )
+ * @annotation : 
  */
 function startsWith(string $find): callable
 {
@@ -107,4 +110,36 @@ print_r($accountAB_CD_RF('CD1243423')); // TRUE
 print_r($accountAB_CD_RF('DR1243423')); // FALSE
 print_r($accountAB_CD_RF('RF1243423')); // TRUE
 
+```
+
+
+___
+## endsWith() : string -> ( string -> bool )
+**Lib\Strings**
+
+Checks if a string ends with a defined sub string.
+
+```php 
+<?php 
+/**
+ *
+ * String -> ( String -> Bool )
+ *
+ * @param string $find The value to look for.
+ * @return callable
+ */
+function endsWith(string $find): callable
+{
+    /**
+     * @param string $source
+     * @return bool
+     */
+    return function (string $source) use ($find): bool
+
+// Example
+$accountAB = Str\endsWith('AB');
+
+print_r($accountAB('1243423AB')); // TRUE
+print_r($accountAB('G767668AB')); // TRUE
+print_r($accountAB('B453453AD')); // FALSE
 ```
