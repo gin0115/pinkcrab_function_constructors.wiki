@@ -3,7 +3,7 @@
 **Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 ___
-## findToReplace() : ( string ) -> ( string ) -> ( string -> string )
+## findToReplace() : string -> ( string ) -> ( string -> string )
 **Lib\Strings**
 
 Most of the partial application functions we have are only 2 steps, but this requires 3. This more verbose findToReplace function allows the values to be dynamically generated at different parts of an execution, by passing the partially resolved function around.
@@ -11,8 +11,7 @@ Most of the partial application functions we have are only 2 steps, but this req
 ```php 
 <?php 
 /**
- *
- * ( String ) -> ( String ) -> ( String -> String )
+ * String -> ( String ) -> ( String -> String )
  *
  * @param stirng  $find Value to look for
  * @return callable
@@ -49,7 +48,6 @@ A simpler version of findToReplace, where we set the find and replace value upfr
 ```php 
 <?php 
 /**
- *
  * String -> String -> ( String -> Stirng )
  *
  * @param stirng  $find
@@ -84,7 +82,6 @@ Checks if a string starts with a defined sub string.
 ```php 
 <?php 
 /**
- *
  * String -> ( String -> Bool )
  *
  * @param string $find The value to look for.
@@ -120,8 +117,6 @@ print_r($accountAB_CD_RF('DR1243423')); // FALSE
 print_r($accountAB_CD_RF('RF1243423')); // TRUE
 
 ```
-
-
 ___
 ## endsWith() : string -> ( string -> bool )
 **Lib\Strings**
@@ -131,7 +126,6 @@ Checks if a string ends with a defined sub string.
 ```php 
 <?php 
 /**
- *
  * String -> ( String -> Bool )
  *
  * @param string $find The value to look for.
@@ -153,4 +147,37 @@ $accountAB = Str\endsWith('AB');
 print_r($accountAB('1243423AB')); // TRUE
 print_r($accountAB('G767668AB')); // TRUE
 print_r($accountAB('B453453AD')); // FALSE
+```
+___
+## contains() : string -> ( string -> bool )
+**Lib\Strings**
+
+Checks if a string contains a substring.
+
+```php 
+<?php 
+/**
+ * String -> ( String -> bool )
+ *
+ * @param string $needle The value to look for.
+ * @return callable
+ */
+function contains(string $needle): callable
+{
+    /**
+     * @param string $haystack String to look in.
+     * @return bool
+     */
+    return function (string $haystack) use ($needle): bool
+```
+Example
+```php 
+<?php 
+
+$accountRT = Str\constains('RT');
+
+print_r($accountRT('1RT243423')); // TRUE
+print_r($accountRT('G76RT7668')); // TRUE
+print_r($accountRT('B45AD3453')); // FALSE
+
 ```
