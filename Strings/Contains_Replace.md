@@ -135,8 +135,11 @@ function endsWith(string $find): callable
      * @return bool
      */
     return function (string $source) use ($find): bool
-
-// Example
+```
+Example
+```php 
+<?php 
+// All accounts ending in AB
 $accountAB = Str\endsWith('AB');
 
 print_r($accountAB('1243423AB')); // TRUE
