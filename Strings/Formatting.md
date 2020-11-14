@@ -25,7 +25,10 @@ function wrap(string $opening, ?string $closing = null): callable
      * @return string
      */
     return function (string $string) use ($opening, $closing): string
+```
+Examples.
 
+```php 
 // Wrap same on both ends
 $wrapInQuotes = Str\wrap('"');
 print_r($wrapInQuotes('HI')); //  "HI"
@@ -58,7 +61,12 @@ function tagWrap(string $openingTag, ?string $closingTag = null): callable
      * @return string
      */
     return function (string $string) use ($openingTag, $closingTag): string
+```
+Examples.
 
+```php 
+
+// Wrap a string as a P tag.
 $pTag = Str\tagWrap('p');
 print_r($pTag('This is a paragraph')); //  <p>This is a paragraph</p>
 
@@ -98,7 +106,10 @@ function asUrl(string $url, ?string $target = null): callable
      * @return string
      */
     return function (string $string) use ($url, $target): string
+```
+Examples.
 
+```php 
 $allTheSameLink = Str\asUrl('https://url.tld');
 print($allTheSameLink('Home')); // <a href='https://url.tld'>Home</a>
 print($allTheSameLink('Contact')); // <a href='https://url.tld'>Contact</a>
@@ -140,6 +151,10 @@ function vSprintf(array $args = []): callable
      * @return string Will return orginial string if false.
      */
     return function (string $string) use ($args): ?string
+```
+Examples.
+
+```php 
 
 $usualRecall = "Dear customer, we are sorry but %s has been recalled. Please email %s for details on returning the item by %s......blah";
 
@@ -148,3 +163,45 @@ $thisRecallFormatter = Str\vSprintf(['Sega Dishwasher FG234-A', 'returns@index.c
 print $thisRecallFormatter($usualRecall);
 ```
 > Dear customer, we are sorry but Sega Dishwasher FG234-A has been recalled. Please email returns@index.co.uk for details on returning the item by Last Sunday, whoops, sorry......blah
+
+___
+## decimialNumber() : Int -> String -> String -> ( String|Int|Float -> String )
+**Lib\Strings**
+
+Creates a formatter for turning a numerical value into a formatted string. Acts as a wrapper for number_format().
+
+```php 
+<?php 
+/**
+ * Int -> String -> String -> ( String|Int|Float -> String )
+ *
+ * @param string $precission Number of decimal places
+ * @param string $point The deciaml seperator
+ * @param string $thousands The thousand seperator.
+ * @return callable
+ */
+function decimialNumber(int $precission = 2, $point = '.', $thousands = ''): callable
+{
+    /**
+     * @param string|int|float $number
+     * @return string
+     */
+    return function ($number) use ($precission, $point, $thousands): string
+```
+Examples.
+
+```php 
+
+$eightDecimalPlaces = Str\decimialNumber(8);
+$tenDecimalPlaces = Str\decimialNumber(10);
+$doubleDecimalPlaces = Str\decimialNumber(10);
+
+print_r($eightDecimalPlaces(3.5)); "3.5000000"
+print_r($eightDecimalPlaces("2.658")); "2.6580000000"
+print_r($doubleDecimalPlaces(M_PI)); "3.14"
+
+// You can set the deciamal and thousands delimiter too.
+$withPipe = Str\decimialNumber(2, '.', '|');
+print $withPipe(123456789.123456); //'123|456|789.12'
+```
+
