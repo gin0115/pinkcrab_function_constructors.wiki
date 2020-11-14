@@ -3,7 +3,7 @@
 **Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 ___
-## findToReplace() : ( string ) -> ( string ) -> ( string -> stirng )
+## findToReplace() : ( string ) -> ( string ) -> ( string -> string )
 **Lib\Strings**
 
 Most of the partial application functions we have are only 2 steps, but this requires 3. This more verbose findToReplace function allows the values to be dynamically generated at different parts of an execution, by passing the partially resolved function around.
@@ -11,9 +11,11 @@ Most of the partial application functions we have are only 2 steps, but this req
 ```php 
 <?php 
 /**
+ *
+ * ( String ) -> ( String ) -> ( String -> String )
+ *
  * @param stirng  $find Value to look for
  * @return callable
- * @annotation : ( string ) -> ( string ) -> ( string -> stirng )
  */
 function findToReplace(string $find): callable
     /**
@@ -87,7 +89,6 @@ Checks if a string starts with a defined sub string.
  *
  * @param string $find The value to look for.
  * @return callable
- * @annotation : 
  */
 function startsWith(string $find): callable
     /**
