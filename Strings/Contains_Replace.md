@@ -174,10 +174,49 @@ Example
 ```php 
 <?php 
 
-$accountRT = Str\constains('RT');
+$accountRT = Str\contains('RT');
 
 print_r($accountRT('1RT243423')); // TRUE
 print_r($accountRT('G76RT7668')); // TRUE
 print_r($accountRT('B45AD3453')); // FALSE
+
+```
+
+___
+## containsPattern() : string -> ( string -> bool )
+**Lib\Strings**
+
+This lets us pass in a regrex expression to find if the string contains anything that matches.
+
+Uses preg_match() under the hood, but only passes in pattern and source.
+
+```php 
+<?php 
+/**
+ * String -> ( String -> bool )
+ *
+ * @param string $pattern
+ * @return void
+ */
+function containsPattern(string $pattern): callable
+{
+    /**
+     * @param string $source String to look in.
+     * @return bool
+     */
+    return function (string $source) use ($pattern): bool
+```
+Example
+In this example we are looking for any string which contains foo, but doesnt have a bar before it.
+```php 
+<?php 
+
+$hasFooWithoutPreceedingBar = Str\containsPattern('/(?!.*bar)(?=.*foo)^(\w+)$/');
+
+$hasFooWithoutPreceedingBar('blahfooblah'); // TRUE
+$hasFooWithoutPreceedingBar('somethingfoo'); // TRUE
+$hasFooWithoutPreceedingBar('blahfooblahbarfail'); //FALSE
+$hasFooWithoutPreceedingBar('shouldbarfooshouldfail'); //FALSE
+$hasFooWithoutPreceedingBar('barfoofail'); //FALSE
 
 ```
