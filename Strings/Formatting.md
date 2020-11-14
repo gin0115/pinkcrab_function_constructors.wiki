@@ -17,7 +17,6 @@ Wraps a string in either the same value either side or with different strings. C
  * @param string $opening
  * @param string|null $closing
  * @return callable
- * @annotation : 
  */
 function wrap(string $opening, ?string $closing = null): callable
 {
@@ -37,7 +36,7 @@ print_r($wrapInRandomness('HI')); //  dgsdgsdgsdgsHIieuytioweutrioweut
 
 ```
 ___
-## tagWrap() : ( string -> string|null ) -> ( string -> string )
+## tagWrap() : string -> string|null -> ( string -> string )
 **Lib\Strings**
 
 Works pretty much the same wrap() but is more aimed at producing HTML/XML. Opening and Closing are themselve wrapped in <> tags. This allows the easy production of either simple or complex HTML markup.
@@ -45,10 +44,12 @@ Works pretty much the same wrap() but is more aimed at producing HTML/XML. Openi
 ```php 
 <?php 
 /**
+ *
+ *  string -> string|null -> ( string -> string )
+ *
  * @param string $openingTag
  * @param string|null $closingTag
  * @return callable
- * @annotation : ( string -> string|null ) -> ( string -> string )
  */
 function tagWrap(string $openingTag, ?string $closingTag = null): callable
 {
@@ -75,7 +76,7 @@ print_r(
 
 ```
 ___
-## asUrl() : ( string -> string|null ) -> ( string -> string )
+## asUrl() : string -> string|null -> ( string -> string )
 **Lib\Strings**
 
 Very similar to how tagWrap works, but set more for creating <a> links.
@@ -83,10 +84,12 @@ Very similar to how tagWrap works, but set more for creating <a> links.
 ```php 
 <?php 
 /**
+ * 
+ * String -> String|Null -> ( String -> String )
+ *
  * @param string $url
  * @param string|null $target
  * @return callable
- * @annotation : ( string -> string|null ) -> ( string -> string )
  */
 function asUrl(string $url, ?string $target = null): callable
 {
@@ -115,3 +118,33 @@ foreach($links as $link){
 
 ```
 *If you need to add more attributes to the link, please consider using the tagWrap function*
+
+___
+## vSprintf() : Array[String] -> ( String -> String )
+**Lib\Strings**
+
+Wrapper for vSprintf, pass in an array of values to be replaced and the returning fucntion will format any string passed in with the matching placeholders.
+
+```php 
+<?php 
+/**
+ * Array[String] -> ( String -> String )
+ *
+ * @param array $args
+ * @return callable
+ */
+function vSprintf(array $args = []): callable
+{
+    /**
+     * @param string $string
+     * @return string Will return orginial string if false.
+     */
+    return function (string $string) use ($args): ?string
+
+$usualRecall = "Dear customer, we are sorry but %s has been recalled. Please email %s for details on returning the item by %s......blah";
+
+$thisRecallFormatter = Str\vSprintf(['Sega Dishwasher FG234-A', 'returns@index.co.uk', 'Last Sunday, whoops, sorry']);
+
+print $thisRecallFormatter($usualRecall);
+```
+> Dear customer, we are sorry but Sega Dishwasher FG234-A has been recalled. Please email returns@index.co.uk for details on returning the item by Last Sunday, whoops, sorry......blah

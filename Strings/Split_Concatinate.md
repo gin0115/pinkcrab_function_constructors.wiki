@@ -54,3 +54,4 @@ $addUnderscores = Str\append('__');
 print_r($addUnderscores('Name')); // Name__
 print_r($addUnderscores('Stuff')); // Stuff__
 
+```
