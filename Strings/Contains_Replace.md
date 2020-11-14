@@ -206,7 +206,8 @@ function containsPattern(string $pattern): callable
      */
     return function (string $source) use ($pattern): bool
 ```
-Example
+Example.
+
 In this example we are looking for any string which contains foo, but doesnt have a bar before it.
 ```php 
 <?php 
