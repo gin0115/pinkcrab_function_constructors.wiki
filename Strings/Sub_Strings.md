@@ -457,7 +457,7 @@ Examples.
 
 ```php 
 
-// Get all after hij, case senstive.
+// Find the first a or b
 $firstAorB = Str\firstChar('ab');
 
 print_r($firstAorB('WETRYITabNM,JKLFSD')); // abNM,JKLFSD
@@ -494,11 +494,48 @@ function lastChar(string $chars): callable
 Examples.
 
 ```php 
-
-// Get all after hij, case senstive.
+// Find the last a
 $lastA = Str\lastChar('ab'); // b will be ignored
 
 print_r($lastA('b4a1a2a3a4a5a6')); // a6
-print_r($lastA('eruweyriwyriwa12345abc')); // abc
+print_r($lastA('ebaruaweyriwyariwa1b2345abc')); // abc
 
+```
+
+___
+## translateWith() : Array[String] -> ( String -> String )
+**Lib\Strings**
+
+Pass in an array of values to create a translator that can be used on single strings, or used with array map, to translate an array of string.
+
+Dictionary values should be passed as **'from => 'to**
+['coke' => 'pepsi']
+
+Acts as a wrapper for strtr().
+
+
+```php 
+<?php 
+/**
+ * Array[String] -> ( String -> String )
+ *
+ * @param array $dictionary
+ * @return callable
+ */
+function translateWith(array $dictionary): callable
+{
+    /**
+     * @param string $haystack
+     * @return string|null
+     */
+    return function (string $haystack) use ($dictionary): ?string
+
+```
+Examples.
+
+```php 
+// Replace that_brand with the_brand_that_pays
+$censorship = Str\lastChar(['that_brand' => 'the_brand_that_pays']); 
+
+print_r($censorship('that_brands new item is great....')); // the_brand_that_pays new item is great
 ```
