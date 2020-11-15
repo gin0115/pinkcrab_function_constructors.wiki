@@ -96,3 +96,42 @@ print_r($dateSplitter("1987-11-01"));
 // ['1987','11','01']
 
 ```
+___
+## split() :  Int -> ( String -> Array[String] )
+**Lib\Strings**
+
+Splits a string into an array of sub strings, to a defined length.
+
+Acts as a wrapper for str_split().
+
+```php 
+<?php 
+/**
+ * Int -> ( String -> Array[String] )
+ *
+ * @param int $length The length to split the sring up with.
+ * @return array The parts.
+ */
+function split(int $length): callable
+{
+    /**
+     * @param string $string The stirng to be split
+     * @return string
+     */
+    return function (string $string) use ($length): array 
+```
+Examples.
+
+```php 
+
+$splitIntoFours = Str\split(4);
+$splitIntoEights = Str\split(8);
+$string = 'AAAABBBBCCCCDDDD';
+
+print_r($splitIntoFours($string));
+// ['AAAA','BBBB','CCCC','DDDD']
+
+print_r($splitIntoEights($string));
+// ['AAAABBBB','CCCCDDDD']
+
+```

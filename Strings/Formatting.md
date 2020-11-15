@@ -165,43 +165,79 @@ print $thisRecallFormatter($usualRecall);
 > Dear customer, we are sorry but Sega Dishwasher FG234-A has been recalled. Please email returns@index.co.uk for details on returning the item by Last Sunday, whoops, sorry......blah
 
 ___
-## decimialNumber() : Int -> String -> String -> ( String|Int|Float -> String )
+## addSlashes() :  String -> ( String -> String )
 **Lib\Strings**
 
-Creates a formatter for turning a numerical value into a formatted string. Acts as a wrapper for number_format().
+Adds C style slashes to a string based on defined pattern of charactres.
+
+Acts as a wrapper for addcslashes().
 
 ```php 
 <?php 
 /**
- * Int -> String -> String -> ( String|Int|Float -> String )
+ * String -> ( String -> String )
  *
- * @param string $precission Number of decimal places
- * @param string $point The deciaml seperator
- * @param string $thousands The thousand seperator.
+ * @param string $charList The Char list to add slashes too.
  * @return callable
  */
-function decimialNumber(int $precission = 2, $point = '.', $thousands = ''): callable
+function addSlashes(string $charList): callable
 {
     /**
-     * @param string|int|float $number
+     * @param string $string The stirng to have char, slash escaped.
      * @return string
      */
-    return function ($number) use ($precission, $point, $thousands): string
+    return function (string $string) use ($charList): string 
 ```
 Examples.
 
 ```php 
 
-$eightDecimalPlaces = Str\decimialNumber(8);
-$tenDecimalPlaces = Str\decimialNumber(10);
-$doubleDecimalPlaces = Str\decimialNumber(10);
+$addSlashesA = Str\addSlashes('a');
+$addSlashesAD = Str\addSlashes('ad');
 
-print_r($eightDecimalPlaces(3.5)); "3.5000000"
-print_r($eightDecimalPlaces("2.658")); "2.6580000000"
-print_r($doubleDecimalPlaces(M_PI)); "3.14"
-
-// You can set the deciamal and thousands delimiter too.
-$withPipe = Str\decimialNumber(2, '.', '|');
-print $withPipe(123456789.123456); //'123|456|789.12'
+$addSlashesA('happy days'); // 'h\appy d\ays'
+$addSlashesAD('happy days'); // 'h\appy \d\ays'
 ```
+___
+## chunk() :  Int -> String -> ( String -> String )
+**Lib\Strings**
+
+Splits up a string based on fixed length and defined line end. 
+
+Acts as a wrapper for chunk_split().
+
+```php 
+<?php 
+/**
+ * Int -> String -> ( String -> String )
+ *
+ * @param init $length The legenth of each chunk.
+ * @param string $end The string to use at the end.
+ * @return callable
+ */
+function chunk(int $length, string $end = "\r\n"): callable
+{
+    /**
+     * @param string $string The stirng to be chunked
+     * @return string
+     */
+    return function (string $string) use ($length, $end): string
+```
+Examples.
+
+```php 
+
+$splitIntoFours = Str\chunk(4, '-');
+$splitIntoSevens = Str\chunk(7, '__');
+$string = 'aaaaabbbbbccccc';
+
+print_r($splitIntoFours($string));
+// aaaaa-bbbbb-ccccc-
+
+print_r($splitIntoSevens($string));
+// splitIntoSevens
+
+```
+
+
 
