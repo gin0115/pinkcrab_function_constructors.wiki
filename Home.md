@@ -34,6 +34,7 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 * [Array | General](Array)
 * [Array | Filter/Map](Array_Filter_Map)
 * [Array | Operations](Array_Operations)
+* [Strings](Strings)
 * [Strings | Formatting](Strings/Formatting)
 * [Strings | Contains/Replace](Strings/Contains_Replace) 
 * [Strings | Split & Concatinate](Strings/Split_Concatinate)
