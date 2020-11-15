@@ -239,6 +239,33 @@ $addOne = Arr\map(fn($e) => $e + 1);
 
 print_r( $addOne($nums) ); //  [2,3,4,5,6]
 
+// FizzBuzz
+$fizzBuzz = function ($e) {
+    $fizz = $e % 3 === 0 ? 'FIZZ' : '';
+    $buzz = $e % 5 === 0 ? 'BUZZ' : '';
+
+    return !empty($fizz . $buzz) ? $fizz . $buzz . "({$e})" : strval($e);
+};
+$doFizzBuzz = Arr\map($fizzBuzz);
+print_r($doFizzBuzz(range(1, 24)));
+/*
+  [0] => 1
+  [1] => 2
+  [2] => FIZZ(3)
+  [3] => 4
+  [4] => BUZZ(5)
+  [5] => FIZZ(6)
+  [6] => 7
+  [7] => 8
+  [8] => FIZZ(9)
+  [9] => BUZZ(10)
+  [10] => 11
+  [11] => FIZZ(12)
+  [12] => 13
+  [13] => 14
+  [14] => FIZZBUZZ(15)
+
+*/
 ```
 ___
 ## mapKey() : ( a -> b ) -> ( array -> array )
