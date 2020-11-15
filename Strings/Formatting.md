@@ -487,10 +487,4 @@ $potentialHTMLStrings = ['<div>Divs in divs as far as the eye could see</div>', 
 $removedImages = array_map(Str\stripTags('<p><div>'), $potentialHTMLStrings);
 print_r($removedImages);
 // ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image</p>'...]
-
-
-$allowP = Str\stripTags('p');
-
-print $wet('echo "Hello world!"'); // Hello world!Hello world!
-print $notDry('BUT PHP IS MINT '); // BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT 
 ```
