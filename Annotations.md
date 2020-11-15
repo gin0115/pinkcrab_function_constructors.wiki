@@ -89,7 +89,7 @@ print $clearancePriceAsString(17.08); // '10.25'
 
 // We could pass round to as it fits the type signature (Int|Float -> Int|Float)
 $roundIt = doMathsAsString(Num\round(2));
-print $roundIt(2.33333); // 2.33
+print $roundIt(2.33333); // '2.33'
 
 
 ```
