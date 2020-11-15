@@ -70,7 +70,7 @@ function doMathsAsString(callable $mathsThing): callable
 }
 
 ```
-We can then pass various other functions into doMathsAsString() and have the result cast to a string. 
+We can then pass various other functions into doMathsAsString() and have the result cast to a string. So long as our function matches the type singature **( Int|Float -> Int|Float )**
 
 ```php
 <?php
