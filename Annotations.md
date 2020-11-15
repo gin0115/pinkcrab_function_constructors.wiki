@@ -69,6 +69,12 @@ function doMathsAsString(callable $mathsThing): callable
     };
 }
 
+```
+We can then pass various other functions into doMathsAsString() and have the result cast to a string. 
+
+```php
+<?php
+
 // Double a number, add vat (20%) and round to 2 decimal places.
 $doubleItPlusVAT = fn(float $amount): float  => round(($amount * 2.4), 2);
 
@@ -76,11 +82,12 @@ $doubleItPlusVAT = fn(float $amount): float  => round(($amount * 2.4), 2);
 $halfItPlusVat = F\compose(Num\divideBy(2),Num\multiply(1.2),Num\round(2));
 
 
-// We can then mix either fo the 2 functions above with doMathsAsString to 
-// create our new functions.
+// We can then mix either fo the 2 functions above with doMathsAsString to create our new functions.
+
 $regularPriceAsString = doMathsAsString($doubleItPlugVat);
 $clearancePriceAsString = doMathsAsString($halfItPlusVat);
 
+// We can then call these functions.
 print $regularPriceAsString(10.00); // '24.00'
 print $regularPriceAsString(12.45); // '29.88'
 
@@ -90,6 +97,4 @@ print $clearancePriceAsString(17.08); // '10.25'
 // We could pass round() as it fits the type signature (Int|Float -> Int|Float)
 $roundIt = doMathsAsString(Num\round(2));
 print $roundIt(2.33333); // '2.33'
-
-
 ```
