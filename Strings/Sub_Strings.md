@@ -410,16 +410,19 @@ Examples.
 
 // Get all after hij, case senstive.
 $caseSenseAfter = Str\firstSubString('hij');
+
 print_r($caseSenseAfter('abdchishfhhijkl')); // hijkl
 print_r($caseSenseAfter('abcderghiJklmn')); // null
 
 // Same again but without the case constraint.
 $caseInsenseAfter = Str\firstSubString('hij', STRINGS_CASE_INSENSITIVE);
+
 print_r($caseSenseAfter('abdchishfhhijkl')); // hijkl
 print_r($caseSenseAfter('abcderghiJklmn')); // hiJklmn
 
 // Searching all before
 $caseInsenseBefore = Str\firstSubString('hij', STRINGS_BEFORE_NEEDLE | STRINGS_CASE_INSENSITIVE);
+
 print_r($caseInsenseBefore('abdchishfhhijkl')); // abdchishfh
 print_r($caseInsenseBefore('abcderghiJklmn')); // abcderg
 ```
