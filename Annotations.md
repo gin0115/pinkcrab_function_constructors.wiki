@@ -23,10 +23,10 @@ In this example, we have a function which we pass in an Int and it returns a fuc
 
 ```php
 <?php
-// Adds 5 to a passed number.
+// Returns a function which adds points to pre defined base and returns as a string appended wtih pts.
 function addAmountAsPoints(int $amount):callable {
-    return function(int $price) use ($amount): string{
-        return strval($price + $amount) . 'pts';
+    return function(int $points) use ($amount): string{
+        return strval($points + $amount) . 'pts';
     }
 }
 
