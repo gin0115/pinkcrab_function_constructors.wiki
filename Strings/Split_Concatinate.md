@@ -1,6 +1,6 @@
 # Strings : Split & Concatinate
 
-**Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
+[Home](../Home) > **[Strings](../Strings)** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 ___
 ## prepend() : String -> ( String -> String )

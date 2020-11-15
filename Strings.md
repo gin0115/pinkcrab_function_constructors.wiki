@@ -1,5 +1,9 @@
+# Strings
+
+[Home](../Home) > **[Strings](../Strings)** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 All String Functions
+
 * **wrap()** :: String -> String|Null -> ( String -> String )
 * **tagWrap()** :: String -> String|Null -> ( String -> String )
 * **asUrl()** :: String -> String|Null -> ( String -> String )
@@ -18,3 +22,4 @@ All String Functions
 * **endsWith()** :: String -> ( String -> Bool )
 * **contains()** :: String -> ( String -> Bool )
 * **containsPattern()** :: String -> ( String -> Bool )
+

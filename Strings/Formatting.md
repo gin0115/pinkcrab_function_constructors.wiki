@@ -1,6 +1,6 @@
 # Strings : Formatting
 
-**Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
+[Home](../Home) > **[Strings](../Strings)** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 A selection of functions for working with strings.
 ___
@@ -485,9 +485,8 @@ Examples.
 // Remove all except P & Div tags.
 $potentialHTMLStrings = ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image<img src=".."></p>'...];
 
-
+// Passed into array map, will 
 $removedImages = array_map(Str\stripTags('<p><div>'), $potentialHTMLStrings);
-
 print_r($removedImages);
 // ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image</p>'...]
 ```
