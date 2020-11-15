@@ -286,3 +286,51 @@ print_r($wordListPositions('HI BYE MAYBE'));
 // [0 => 'HI', 3 => 'BYE', 7 => 'MAYBE']
 
 ```
+
+___
+## firstPosistion() : String -> Int -> Bool -> ( String -> String|null )
+**Lib\Strings**
+
+Creates a function for finding the first instance of a sub string within a string. Both the srtating offset and case sensitivity can be pre defined.
+
+Acts as a wrapper for strpos() and stripos().
+
+*Constants*
+The following constants can be used to set if checking for case sensitivity.
+
+* STRINGS_CASE_SENSITIVE (used as defult)
+* STRINGS_CASE_INSENSITIVE
+
+```php 
+<?php 
+/**
+* String -> Int -> Bool -> ( String -> String|null )
+ *
+ * @param string $needle The value to look for.
+ * @param int  $offset The offset to start
+ * @param int $flags STRINGS_CASE_SENSITIVE | STRINGS_CASE_INSENSITIVE
+ * @return callable
+ */
+function firstPosistion( string $needle, int $offset = 0, int $flags = S TRINGS_CASE_SENSITIVE): callable 
+    /**
+     * @param string $haystack The haystack to look throuh.
+     * @return int|null
+     */
+    return function (string $haystack) use ($needle, $offset, $caseSensitive): ?int
+
+```
+Examples.
+
+```php 
+
+// Find first instance of apple.
+$firstApple = Str\firstPosistion('Apple');
+print $firstApple('Apples are tasty, I love Apples'); // 0
+print $firstApple('I really dont like Apples'); // 19
+print $firstApple('APPLES ARE TASTY') // Null as case sensitive.
+
+// Ignore the first 10 chars and any case.
+$firstishApple = Str\firstPosistion('ApPle', 10, STRINGS_CASE_INSENSITIVE);
+print $firstishApple('Hmm yes, APPLES are really tasty') // in first 10 chars.
+print $firstishApple('I really dont like APplE Tree'); // 19
+```
