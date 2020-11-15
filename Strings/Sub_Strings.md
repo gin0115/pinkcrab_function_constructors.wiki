@@ -426,3 +426,79 @@ $caseInsenseBefore = Str\firstSubString('hij', STRINGS_BEFORE_NEEDLE | STRINGS_C
 print_r($caseInsenseBefore('abdchishfhhijkl')); // abdchishfh
 print_r($caseInsenseBefore('abcderghiJklmn')); // abcderg
 ```
+
+___
+## firstChar() : String -> ( String -> String|null )
+**Lib\Strings**
+
+Returns a function for finding the first occurance of a character, from pre defined mask. Will return the remainder of the string once it finds any. 
+
+Acts as a wrapper for strpbrk().
+
+
+```php 
+<?php 
+/**
+ * String -> ( String -> String|null )
+ *
+ * @param string $chars All characters to check with.
+ * @return callable
+ */
+function firstChar(string $chars): callable
+{
+    /**
+     * @param string $haystack
+     * @return string|null
+     */
+    return function (string $haystack) use ($chars): ?string
+
+```
+Examples.
+
+```php 
+
+// Get all after hij, case senstive.
+$firstAorB = Str\firstChar('ab');
+
+print_r($firstAorB('WETRYITabNM,JKLFSD')); // abNM,JKLFSD
+print_r($firstAorB('OIUWETXVCNM')); // null
+
+```
+
+___
+## lastChar() : String -> ( String -> String|null )
+**Lib\Strings**
+
+Returns a function for finding the first occurance of the character passed. Unline firstChar(), this can only search for a single character, any others passed will be ignored.
+
+Acts as a wrapper for strpbrk().
+
+
+```php 
+<?php 
+/**
+ * String -> ( String -> String|null )
+ *
+ * @param string $chars character to find
+ * @return callable
+ */
+function lastChar(string $chars): callable
+{
+    /**
+     * @param string $haystack
+     * @return string|null
+     */
+    return function (string $haystack) use ($chars): ?string
+
+```
+Examples.
+
+```php 
+
+// Get all after hij, case senstive.
+$lastA = Str\lastChar('ab'); // b will be ignored
+
+print_r($lastA('b4a1a2a3a4a5a6')); // a6
+print_r($lastA('eruweyriwyriwa12345abc')); // abc
+
+```
