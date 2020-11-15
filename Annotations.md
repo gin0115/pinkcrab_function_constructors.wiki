@@ -2,7 +2,7 @@
 Throughout the docs and the codebase we use elm/ml style annotaions. These should hopefully make it easier for you to see how the functions can all fit together.
 
 On the whole they are pretty straight forward, they just take a little getting used to.
-
+___
 > Int -> Int 
 
 This is pretty simple annotation, what we have here is a function that takes an Int and returns an int. Coulbe Int -> String, this would take a Int and return a string.
@@ -52,7 +52,6 @@ print $lineLimit60('This this some long peice of text we are splitting after eve
 // This this some long peice of text we are splitting after</br>every 60 chars with a br tag.
 ```
 ___
-
 > (Float -> Float) -> (Float -> String)
 
 What we have here is a funtion that takes a function as a parmeter and returns another function. The function we pass in must take a single Int and return an Int, the function we get back will then take and Int and return a string.
@@ -74,9 +73,8 @@ $doubleItPlusVAT = function(float $amount): float {
     return round(($amount * 2.4), 2);
 };
 
-$halfItPlusVat = function(float $amount): float {
-    return round( ( ( $amount / 2 ) * 1.2 ), 2);
-};
+// Create a function to half, add vat and round.
+$halfItPlusVat = F\compose(Num\divideBy(2),Num\multiply(1.2),Num\round(2));
 
 $regularPriceAsString = doMathsAsString($doubleItPlugVat);
 $clearancePriceAsString = doMathsAsString($halfItPlusVat);
