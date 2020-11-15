@@ -260,3 +260,56 @@ $costSum = Arr\sumWhere(function ($e) {
 print_r($costSum( $data )); //  215.00
 ```
 
+___
+## partition() : ( A|B -> Bool ) -> ( Array[A|B] -> Array[Array[A][B]] )
+**Lib\Arrays**
+
+Allows for simple grouping based on truthy result of a callback passed through to each element of a function. 
+
+The results of the callback will be cast to (bool), but best to return a boolean.
+
+```php 
+<?php 
+/**
+  * ( A|B -> Bool ) -> ( Array[A|B] -> Array[Array[A][B]] )
+ *
+ * @param callable $function
+ * @return callable
+ */
+function partition(callable $function): callable
+{
+    return function (array $array) use ($function): array
+
+// Example
+$isEven = function ($e) {
+    return $e % 2 === 0;
+};
+
+$sortByOddEven = Arr\partition($isEven);
+
+$data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+print_r($sortByOddEven($data));
+/* 
+[
+    [0] => [1,3,5,7,9],
+    [1] => [2,4,6,8,10]
+]
+*/
+
+// If you combine with arrayKeys, you can easily return a value.
+
+$partitionWithLabels = F\pipe(
+    Arr\partition($isEven),
+    Arr\mapKey(fn($e) => $e ? 'EVEN' : 'ODD')
+);
+
+print_r($partitionWithLabels($data));
+/* 
+[
+    [ODD] => [1,3,5,7,9],
+    [EVEN] => [2,4,6,8,10]
+]
+*/
+```
+
