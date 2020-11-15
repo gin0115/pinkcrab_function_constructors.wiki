@@ -484,7 +484,10 @@ Examples.
 
 // Remove all except P & Div tags.
 $potentialHTMLStrings = ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image<img src=".."></p>'...];
+
+
 $removedImages = array_map(Str\stripTags('<p><div>'), $potentialHTMLStrings);
+
 print_r($removedImages);
 // ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image</p>'...]
 ```
