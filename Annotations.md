@@ -52,7 +52,7 @@ print $lineLimit60('This this some long peice of text we are splitting after eve
 // This this some long peice of text we are splitting after</br>every 60 chars with a br tag.
 ```
 ___
-> (Float -> Float) -> (Float -> String)
+> ( Int|Float -> Int|Float ) -> ( Int|Float -> String )
 
 What we have here is a funtion that takes a function as a parmeter and returns another function. The function we pass in must take a single Int and return an Int, the function we get back will then take and Int and return a string.
 
@@ -69,13 +69,15 @@ function doMathsAsString(callable $mathsThing): callable
     };
 }
 
-$doubleItPlusVAT = function(float $amount): float {
-    return round(($amount * 2.4), 2);
-};
+// Double a number, add vat (20%) and round to 2 decimal places.
+$doubleItPlusVAT = fn(float $amount): float  => round(($amount * 2.4), 2);
 
-// Create a function to half, add vat and round.
+//  Half a number, add vat (20%) and round to 2 decimal places.
 $halfItPlusVat = F\compose(Num\divideBy(2),Num\multiply(1.2),Num\round(2));
 
+
+// We can then mix either fo the 2 functions above with doMathsAsString to 
+// create our new functions.
 $regularPriceAsString = doMathsAsString($doubleItPlugVat);
 $clearancePriceAsString = doMathsAsString($halfItPlusVat);
 
@@ -85,6 +87,9 @@ print $regularPriceAsString(12.45); // '29.88'
 print $clearancePriceAsString(45.96); // '29.88'
 print $clearancePriceAsString(17.08); // '10.25'
 
+// We could pass round to as it fits the type signature (Int|Float -> Int|Float)
+$roundIt = doMathsAsString(Num\round(2));
+print $roundIt(2.33333); // 2.33
+
 
 ```
-**Not only that, becuase we have use partial application on all step, we can use these functions when contsructing more complex ones. And we have only created 1 named function (doMathsAsString()), all the rest can be created as needed.**
