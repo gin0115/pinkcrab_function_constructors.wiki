@@ -1,28 +1,56 @@
 # Annotaions
-Throughout the docs and the codebase we use elm style annotaions. These should hopefully make it easier for you to see how the functions can all fit together.
+Throughout the docs and the codebase we use elm/ml style annotaions. These should hopefully make it easier for you to see how the functions can all fit together.
 
 On the whole they are pretty straight forward, they just take a little getting used to.
 
+> Int -> Int 
+This is pretty simple annotation, what we have here is a function that takes an Int and returns an int. Coulbe Int -> String, this would take a Int and return a string.
+
 ```php
 <?php
-
-Int -> Int 
-// This denotes a expression of takes an Int and returns an Int
-function addFive(int $num):int {...}
-
-
-( Int -> Int ) -> String 
-// This denotes a function, that takes another function and returns a string.
-// The function passed in takes an Int and returns an Int
-function add(callable $function): string {
-    return strval($function(2));
+// Adds 5 to a passed number.
+function addFive(int $num):int {
+    return $num + 5;
 }
-add( fn(int $a): int => $a + 1 ); // 3
-```
-The easiest way to read them is start at the end (that the return) and work your way back. Every set of **(BRACKETS)** denotes a function. Looking at the type signatures inside these functions helps understand what fits together.
 
-You will notice a lot of the functions have annotaions like this
-> (Int -> Int) -> (Int -> String)
+print addFive(5); // 10
+```
+___
+> Int -> ( Int -> String ) 
+In this example, we have a function which we pass in an Int and it returns a fucntion (the brackets denote function). The function returned would take an Int and return a String.
+
+```php
+<?php
+// Adds 5 to a passed number.
+function addAmountAsPoints(int $amount):callable {
+    return function(int $price) use ($amount): string{
+        return strval($price + $amount) . 'pts';
+    }
+}
+
+$addTenPoints = addAmountAsPoints(10); // This created the fucntion.
+print $addTenPoints(1); // 11pts
+print $addTenPoints(63); // 73pts
+```
+___
+> Int -> String -> Bool -> ( String -> String ) 
+Like above here we have a function which takes 3 parameters (Int, String, Bool) and return a function which takes a string and return a string. The Str\wordWrap() function does this.
+```php
+<?php
+function wordWrap(int $width, string $break = "\n", bool $cut = false): callable
+{
+    return function (string $string) use ($width, $break, $cut): string {
+        return \wordwrap($string, $width, $break, $cut);
+    };
+}
+
+$lineLimit60 = Str\wordWrap(60, '</br>', true ); 
+print $lineLimit60('This this some long peice of text we are splitting after every 60 chars with a br tag.');
+// This this some long peice of text we are splitting after</br>every 60 chars with a br tag.
+```
+___
+
+> (Float -> Float) -> (Float -> String)
 
 What we have here is a funtion that takes a function as a parmeter and returns another function. The function we pass in must take a single Int and return an Int, the function we get back will then take and Int and return a string.
 
@@ -34,36 +62,28 @@ What we have here is a funtion that takes a function as a parmeter and returns a
 // will allow you to pass in a value to be operated on.
 function doMathsAsString(callable $mathsThing): callable
 {
-    return function (int $modifier) use ($mathsThing): string {
+    return function (float $modifier) use ($mathsThing): string {
         return strval($mathsThing($modifier));
     };
 }
 
-// This is our custom mathsThnig function.
-// Is is preloaded with the value whos sqaure root we want.
-// Then when this function is passed into doMathsAsString(), it is used as 
-// $mathsThing().
-$squareRootToPower = function (int $num): callable {
-    return function (int $powerOf) use ($num) {
-        return pow(sqrt($num), $powerOf);
-    };
+$doubleItPlusVAT = function(float $amount): float {
+    return round(($amount * 2.4), 2);
 };
 
-// We can then create a custom function for doing this with the square root of 144
-$squareRootOf144ToThePowerOf = doMathsAsString($squareRootToPower(144));
-// Then call whenever we want.
-print $squareRootOf144ToThePowerOf(3); // 1728
-print $squareRootOf144ToThePowerOf(4); // 20736
+$halfItPlusVat = function(float $amount): float {
+    return round( ( ( $amount / 2 ) * 1.2 ), 2);
+};
 
-// Under the hood, the above function just does the following. 
-function squareRootOf144ToThePowerOf($powerOf): string{
-    return strval( pow( sqrt( 144 ), $powerOf ) );
-}
+$regularPriceAsString = doMathsAsString($doubleItPlugVat);
+$clearancePriceAsString = doMathsAsString($halfItPlusVat);
 
-// The exmaple above may look longer and more complex, But it is much more flexible.
-$squareRootOf100ToThePowerOf = doMathsAsString($squareRootToPower(100));
-print $squareRootOf100ToThePowerOf(3); // 1000
-print $squareRootOf100ToThePowerOf(4); // 10000
+print $regularPriceAsString(10.00); // '24.00'
+print $regularPriceAsString(12.45); // '29.88'
+
+print $clearancePriceAsString(45.96); // '29.88'
+print $clearancePriceAsString(17.08); // '10.25'
+
 
 ```
 **Not only that, becuase we have use partial application on all step, we can use these functions when contsructing more complex ones. And we have only created 1 named function (doMathsAsString()), all the rest can be created as needed.**
