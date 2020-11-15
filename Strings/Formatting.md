@@ -282,8 +282,8 @@ $tight5($string)
 // With spaces.
 $string = "ABCDEF GHIJK LMN OPQ RST UV WX YZ";
 $loose10($string);
-//'ABCDEF--GHIJK LMN--OPQ RST UV--WX YZ', );
+// 'ABCDEF--GHIJK LMN--OPQ RST UV--WX YZ'
 $tight5($string);
-//'ABCDE--F--GHIJK--LMN--OPQ--RST--UV WX--YZ', );
+// 'ABCDE--F--GHIJK--LMN--OPQ--RST--UV WX--YZ'
 ```
 

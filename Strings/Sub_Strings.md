@@ -30,7 +30,10 @@ function replaceSubString(
      */
     return function (string $string) use ($replace, $offset, $length): string
 
-// Example 
+```
+Examples.
+
+```php 
 
 $atStart = Str\replaceSubString('PHP');
 $startAt10 = Str\replaceSubString('PHP', 10);
@@ -43,4 +46,47 @@ print $startAt10($string) // 'abcdefghijPHP'
 print $startAt10For5($string) // 'abcdefghijPHPpqrstuvwxyz'
 
 ```
+___
+## countChars() : Int -> ( String -> Array|String )
+**Lib\Strings**
 
+Counts the number of chars in a defined string. Uses count_chars under the hood and accepts all modes.
+
+```php 
+<?php 
+/**
+ * Int -> ( String -> Array|String )
+ *
+ * @link https://www.php.net/manual/en/function.count-chars.php
+ * @param int $mode See the PHP docs for details.
+ * @return callable
+ */
+function countChars(?int $mode = null): callable
+{
+    /**
+     * @param string $string The string to have its char counted.
+     * @return array
+     */
+    return function (string $string) use ($mode)
+
+```
+Examples.
+
+```php 
+
+$allByteCodes = Str\countChars(1);
+print_r($allByteCodes('Hello'));
+// [ 72 => 1, 101 => 1, 108 => 2, 111 => 1]
+
+
+// Get encoded char count.
+$byteCodeDecoder = F\pipe(
+    Str\countChars(1),
+    Arr\mapKey('chr')
+);
+
+print_r($allByteCodes('Hello'));
+// [ H => 1, e => 1, l => 2, o => 1 ]
+
+
+```
