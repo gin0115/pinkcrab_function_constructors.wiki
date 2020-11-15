@@ -286,7 +286,6 @@ print_r($wordListPositions('HI BYE MAYBE'));
 // [0 => 'HI', 3 => 'BYE', 7 => 'MAYBE']
 
 ```
-
 ___
 ## firstPosistion() : String -> Int -> Bool -> ( String -> String|null )
 **Lib\Strings**
@@ -331,6 +330,96 @@ print $firstApple('APPLES ARE TASTY') // Null as case sensitive.
 
 // Ignore the first 10 chars and any case.
 $firstishApple = Str\firstPosistion('ApPle', 10, STRINGS_CASE_INSENSITIVE);
-print $firstishApple('Hmm yes, APPLES are really tasty') // in first 10 chars.
-print $firstishApple('I really dont like APplE Tree'); // 19
+print $firstishApple('Hmm yes, APPLES are really tasty.') // in first 10 chars.
+print $firstishApple('I really dont like APplE Trees.'); // 19
+```
+___
+## lastPosistion() : String -> Int -> Bool -> ( String -> String|null )
+**Lib\Strings**
+
+Creates a function for finding the last instance of a sub string within a string. Both the srtating offset and case sensitivity can be pre defined.
+
+Acts as a wrapper for strrpos() and strripos().
+
+*Constants*
+The following constants can be used to set if checking for case sensitivity.
+
+* STRINGS_CASE_SENSITIVE (used as defult)
+* STRINGS_CASE_INSENSITIVE
+
+```php 
+<?php 
+/**
+* String -> Int -> Bool -> ( String -> String|null )
+ *
+ * @param string $needle The value to look for.
+ * @param int  $offset The offset to start
+ * @param int $flags STRINGS_CASE_SENSITIVE | STRINGS_CASE_INSENSITIVE
+ * @return callable
+ */
+function lastPosistion( string $needle, int $offset = 0, int $flags = S TRINGS_CASE_SENSITIVE): callable 
+    /**
+     * @param string $haystack The haystack to look throuh.
+     * @return int|null
+     */
+    return function (string $haystack) use ($needle, $offset, $caseSensitive): ?int
+
+```
+___
+## firstSubString() : String -> Int -> ( String -> String|null )
+**Lib\Strings**
+
+Searchs for a pre defined substring and returns all the prceeding text. 
+The direction and case sensitivity can be set with flags.
+
+When being called before needle, will omit the passed value. If afterwards, will include it.
+
+Acts as a wrapper for strpos() and stripos().
+
+*Constants*
+The following constants can be used to set if checking for case sensitivity.
+
+* STRINGS_CASE_SENSITIVE (used as defult)
+* STRINGS_CASE_INSENSITIVE
+* STRINGS_AFTER_NEEDLE (used as defult)
+* STRINGS_BEFORE_NEEDLE
+
+```php 
+<?php 
+/**
+ * String -> Int -> ( String -> String|null )
+ *
+ * @param string $needle The substring to look for.
+ * @param int $flags Possible STRINGS_CASE_INSENSITIVE | STRINGS_CASE_SENSITIVE | STRINGS_AFTER_NEEDLE | STRINGS_BEFORE_NEEDLE
+ * @return callable
+ */
+function firstSubString(
+    string $needle,
+    int $flags = STRINGS_CASE_SENSITIVE | STRINGS_AFTER_NEEDLE
+): callable {
+    /**
+     * @param string $haystack The haystack to look through.
+     * @return int|null
+     */
+    return function (string $haystack) use ($needle, $beforeNeedle, $caseSensitive): ?string
+
+```
+Examples.
+
+```php 
+
+// Get all after hij, case senstive.
+$caseSenseAfter = Str\firstSubString('hij');
+print_r($caseSenseAfter('abdchishfhhijkl')); // hijkl
+print_r($caseSenseAfter('abcderghiJklmn')); // null
+
+// Same again but without the case constraint.
+$caseInsenseAfter = Str\firstSubString('hij', STRINGS_CASE_INSENSITIVE);
+print_r($caseSenseAfter('abdchishfhhijkl')); // hijkl
+print_r($caseSenseAfter('abcderghiJklmn')); // hiJklmn
+
+// Searching all before
+$caseInsenseBefore = Str\firstSubString('hij', STRINGS_BEFORE_NEEDLE | STRINGS_CASE_INSENSITIVE);
+print_r($caseInsenseBefore('abdchishfhhijkl')); // abdchishfh
+print_r($caseInsenseBefore('abcderghiJklmn')); // abcderg
 ```
