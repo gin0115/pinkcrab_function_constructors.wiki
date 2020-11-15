@@ -80,12 +80,12 @@ print_r($allByteCodes('Hello'));
 
 
 // Get encoded char count.
-$byteCodeDecoder = F\pipe(
+$decodedCharCount = F\pipe(
     Str\countChars(1),
     Arr\mapKey('chr')
 );
 
-print_r($allByteCodes('Hello'));
+print_r($decodedCharCount('Hello'));
 // [ H => 1, e => 1, l => 2, o => 1 ]
 ```
 ___
