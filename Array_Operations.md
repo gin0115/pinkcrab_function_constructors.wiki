@@ -2,7 +2,7 @@
 
 A selection of functions for working with arrays, including groupBy, flattenByN, chunk, column and more
 ___
-## groupBy() : (array -> a) -> ( array -> array )
+## groupBy() : ( A -> STRING ) -> ( Array -> Array )
 **Lib\Arrays**
 
 This allows you to group an array of arrays under a new key, which is determined by the callback passed in. Can be used to group users by role, events by month etc.
@@ -10,9 +10,10 @@ This allows you to group an array of arrays under a new key, which is determined
 ```php 
 <?php 
 /**
+ * (A -> STRING) -> ( Array -> Array ) 
+ *
  * @param callable $function
  * @return callable
- * @annoation : (array -> a) -> ( array -> array )
  */
 function groupBy(callable $function): callable
 {
@@ -268,10 +269,12 @@ Allows for simple grouping based on truthy result of a callback passed through t
 
 The results of the callback will be cast to (bool), but best to return a boolean.
 
+Unlike groupBy(), partition can only split an array into 2 sub arrays, if you need more than 2, use groupBy()
+
 ```php 
 <?php 
 /**
-  * ( A|B -> Bool ) -> ( Array[A|B] -> Array[Array[A][B]] )
+  * ( A|B -> Bool ) -> ( Array[A|B] -> Array[Array[A] ARRAY[B]] )
  *
  * @param callable $function
  * @return callable
