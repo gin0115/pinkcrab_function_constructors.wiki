@@ -235,9 +235,55 @@ print_r($splitIntoFours($string));
 // aaaaa-bbbbb-ccccc-
 
 print_r($splitIntoSevens($string));
-// splitIntoSevens
+// aaaaabb__bbbcccc__c__
 
 ```
 
+___
+## wordWrap() :  Int -> String -> Bool -> ( String -> String )
+**Lib\Strings**
 
+Splits strings to a defined legnth, with a set line ending but also allows words to not be broken up.
+
+Acts as a wrapper for word_wrap().
+
+```php 
+<?php 
+/**
+ * Int -> String -> Bool -> ( String -> String )
+ *
+ * @param int $width Max width for each "line"
+ * @param string $break The stirng to use to denote the end of line.
+ * @param bool $cut If set to true, words are cut at $width, else overflow.
+ * @return callable
+ */
+function wordWrap(int $width, string $break = "\n", bool $cut = false): callable
+{
+    /**
+     * @param string $string The stirng to be wrapped
+     * @return string
+     */
+    return function (string $string) use ($width, $break, $cut): string
+```
+Examples.
+
+```php 
+
+$loose10 = Str\wordWrap(10, '--');
+$tight5 = Str\wordWrap(5, '--', true);
+
+// With no spaces.
+$string = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+$loose10($string);
+// 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+$tight5($string)
+// 'ABCDE--FGHIJ--KLMNO--PQRST--UVWXY--Z'
+
+// With spaces.
+$string = "ABCDEF GHIJK LMN OPQ RST UV WX YZ";
+$loose10($string);
+//'ABCDEF--GHIJK LMN--OPQ RST UV--WX YZ', );
+$tight5($string);
+//'ABCDE--F--GHIJK--LMN--OPQ--RST--UV WX--YZ', );
+```
 
