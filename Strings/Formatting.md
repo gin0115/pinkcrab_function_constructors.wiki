@@ -415,7 +415,6 @@ $left = Str\pad(10, '.', STR_PAD_LEFT);
 $both = Str\pad(10, '^', STR_PAD_BOTH);
 $right = Str\pad(10, '_', STR_PAD_RIGHT); // Right is defaut, so can use. Str\pad(10, '_')
 
-
 print $left('HI'); // ........HI
 print $both('HI'); // ^^^^HI^^^^
 print $right('HI'); // HI________
@@ -451,6 +450,46 @@ Examples.
 $wet = Str\repeat(2);
 $notDry = Str\repeat(4);
 
+print $wet('echo "Hello world!"'); // Hello world!Hello world!
+print $notDry('BUT PHP IS MINT '); // BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT 
+```
+
+___
+## stripTags() : String|Null -> ( String -> String )
+**Lib\Strings**
+
+Allows for the preloading of stripTags with allowed tags and then used to strip tags from string.
+
+Acts as a wrapper for strip_tags().
+
+```php 
+<?php 
+/**
+ * String|Null -> ( String -> String )
+ *
+ * @param string|null $allowedTags The allowed tags, pass null or leave blank for none.
+ * @return callable
+ */
+function stripTags(?string $allowedTags = null): callable
+{
+    /**
+     * @param string $string The string to strip tags from.
+     * @return string
+     */
+    return function (string $string) use ($allowedTags): string
+```
+Examples.
+
+```php 
+
+// Remove all except P & Div tags.
+$potentialHTMLStrings = ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image<img src=".."></p>'...];
+$removedImages = array_map(Str\stripTags('<p><div>'), $potentialHTMLStrings);
+print_r($removedImages);
+// ['<div>Divs in divs as far as the eye could see</div>', '<p>Oh no an image</p>'...]
+
+
+$allowP = Str\stripTags('p');
 
 print $wet('echo "Hello world!"'); // Hello world!Hello world!
 print $notDry('BUT PHP IS MINT '); // BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT 
