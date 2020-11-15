@@ -188,7 +188,6 @@ As noted in the PHP docs, a different result can be produced based on order. Ple
  * @param bool $asPc If set to true will reutrn the percentage match, rather than char count.
  */
 function similarAsBase(string $base, bool $asPc = false): callable
-{
     /**
      * @param string $comparissonString The string to compare against base.
      * @return int|float
@@ -224,11 +223,64 @@ The reverse order of Str\similarAsBase()
  * @param bool $asPc If set to true will reutrn the percentage match, rather than char count.
  */
 function similarAsComparisson(string $base, bool $asPc = false): callable
-{
     /**
      * @param string $comparissonString The string to compare against base.
      * @return int|float
      */
     return function (string $comparissonString) use ($base, $asPc)
+
+```
+___
+## wordCount() : Int -> String|Null -> ( String -> Int|Array )
+**Lib\Strings**
+
+Retruns a callback for counting the number of words in a substring. Custom char list can be passed for customer words.
+
+Acts as a wrapper for str_word_count().
+
+*Constants*
+The following constants can be used to set the type.
+* WORD_COUNT_NUMBER_OF_WORDS (used as defult)
+* WORD_COUNT_ARRAY
+* WORD_COUNT_ASSOCIATIVE_ARRAY
+
+```php 
+<?php 
+/**
+ * Int -> String|Null -> ( String -> Int|Array )
+ *
+ * @param int $format can use WORD_COUNT_NUMBER_OF_WORDS | WORD_COUNT_ARRAY | WORD_COUNT_ASSOCIATIVE_ARRAY
+ * @param string|null $charList The char list of option values considered words.
+ */
+function wordCount(int $format = WORD_COUNT_NUMBER_OF_WORDS, ?string $charList = null): callable
+    /**
+     * @param string $string The string to pad out.
+     * @return int|array
+     */
+    return function (string $string) use ($format, $charList)
+
+```
+Examples.
+
+```php 
+// We can build 3 word counters, than can be used in either array filters, or as function.
+$basicWordCounter = Str\wordCount(WORD_COUNT_NUMBER_OF_WORDS); 
+$wordArray = Str\wordCount(WORD_COUNT_ARRAY);
+$wordListPositions = Str\wordCount(WORD_COUNT_ASSOCIATIVE_ARRAY);
+
+// Get the word count for an array of 
+$articles = [['title' => 'Something', 'content' => 'blah blah.....'],[......],...];
+$wordCounts = array_map(
+    F\pipe(F\getProperty('content'), Str\wordCount(WORD_COUNT_NUMBER_OF_WORDS)), 
+    $articles
+);
+// [237, 456, 215, 245, 521];
+
+// Use a regular function
+print_r($wordArray('HI BYE MAYBE')); 
+// ['HI', 'BYE', 'MAYBE']
+
+print_r($wordListPositions('HI BYE MAYBE')); 
+// [0 => 'HI', 3 => 'BYE', 7 => 'MAYBE']
 
 ```
