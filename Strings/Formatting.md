@@ -19,7 +19,6 @@ Wraps a string in either the same value either side or with different strings. C
  * @return callable
  */
 function wrap(string $opening, ?string $closing = null): callable
-{
     /**
      * @param string $string
      * @return string
@@ -55,7 +54,6 @@ Works pretty much the same wrap() but is more aimed at producing HTML/XML. Openi
  * @return callable
  */
 function tagWrap(string $openingTag, ?string $closingTag = null): callable
-{
     /**
      * @param string $string
      * @return string
@@ -100,7 +98,6 @@ Very similar to how tagWrap works, but set more for creating <a> links.
  * @return callable
  */
 function asUrl(string $url, ?string $target = null): callable
-{
     /**
      * @param string $string
      * @return string
@@ -119,8 +116,7 @@ $links = [
     ['url' => 'www.ww.w', 'text' => 'Alpha'],
     ['url' => 'www.ww.d', 'text' => 'Bravo'],
 ];
-foreach($links as $link){
-    // By using the 2nd parameter, we can set links to open in a new window (or any other target)
+foreach($links as $link)    // By using the 2nd parameter, we can set links to open in a new window (or any other target)
     print( 
         Str\asUrl( $link['url'], '_blank' )( $link['text'] ) 
     );
@@ -145,7 +141,6 @@ Wrapper for vSprintf, pass in an array of values to be replaced and the returnin
  * @return callable
  */
 function vSprintf(array $args = []): callable
-{
     /**
      * @param string $string
      * @return string Will return orginial string if false.
@@ -181,7 +176,6 @@ Acts as a wrapper for addcslashes().
  * @return callable
  */
 function addSlashes(string $charList): callable
-{
     /**
      * @param string $string The stirng to have char, slash escaped.
      * @return string
@@ -216,7 +210,6 @@ Acts as a wrapper for chunk_split().
  * @return callable
  */
 function chunk(int $length, string $end = "\r\n"): callable
-{
     /**
      * @param string $string The stirng to be chunked
      * @return string
@@ -258,7 +251,6 @@ Acts as a wrapper for word_wrap().
  * @return callable
  */
 function wordWrap(int $width, string $break = "\n", bool $cut = false): callable
-{
     /**
      * @param string $string The stirng to be wrapped
      * @return string
@@ -305,7 +297,6 @@ Acts as a wrapper for trim().
  * @return callable
  */
 function trim(string $mask = "\t\n\r\0\x0B"): callable
-{
     /**
      * @param string $string The string to be trimmed
      * @return array
@@ -339,7 +330,6 @@ Acts as a wrapper for ltrim().
  * @return callable
  */
 function lTrim(string $mask = "\t\n\r\0\x0B"): callable
-{
     /**
      * @param string $string The string to be trimmed
      * @return array
@@ -372,7 +362,6 @@ Acts as a wrapper for rtrim().
  * @return callable
  */
 function rTrim(string $mask = "\t\n\r\0\x0B"): callable
-{
     /**
      * @param string $string The string to be trimmed
      * @return array
@@ -389,7 +378,7 @@ print $trimUnderscores('_______HELLO_________'); // _________HELLO
 ```
 
 ___
-## pad() : Int-> String -> Int -> ( String -> String )
+## pad() : Int -> String -> Int -> ( String -> String )
 **Lib\Strings**
 
 Pads a string to predefined length, with a filler and defined direction.
@@ -412,7 +401,6 @@ The following constants can be used to set the type.
  * @param int $type How to pad, please use these constants. STR_PAD_RIGHT|STR_PAD_LEFT|STR_PAD_BOTH
  */
 function pad(int $length, string $padContent = ' ', int $type = STR_PAD_RIGHT): callable
-{
     /**
      * @param string $string The string to pad out.
      * @return string
@@ -424,11 +412,46 @@ Examples.
 ```php 
 
 $left = Str\pad(10, '.', STR_PAD_LEFT);
+$both = Str\pad(10, '^', STR_PAD_BOTH);
 $right = Str\pad(10, '_', STR_PAD_RIGHT); // Right is defaut, so can use. Str\pad(10, '_')
-$both = Str\pad(10, '\'', STR_PAD_BOTH);
 
 
-print $left('--'); // ........HI
-print $both('--'); // HI________
-print $right('--'); // ''''HI''''
+print $left('HI'); // ........HI
+print $both('HI'); // ^^^^HI^^^^
+print $right('HI'); // HI________
+```
+
+___
+## repeat() : Int -> ( String -> String )
+**Lib\Strings**
+
+Creates a string repeater that can be pre defined with a count to repeat for.
+
+Acts as a wrapper for str_repeat().
+
+```php 
+<?php 
+/**
+* Int -> ( String -> String )
+ *
+ * @param int $count Number of times to repeat string.
+ * @return callable
+ */
+function repeat(int $count): callable
+    /**
+     * @param string $string The string to repeat
+     * @return int|float
+     */
+    return function (string $string) use ($count)
+```
+Examples.
+
+```php 
+
+$wet = Str\repeat(2);
+$notDry = Str\repeat(4);
+
+
+print $wet('echo "Hello world!"'); // Hello world!Hello world!
+print $notDry('BUT PHP IS MINT '); // BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT BUT PHP IS MINT 
 ```
