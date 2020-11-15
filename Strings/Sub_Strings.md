@@ -240,6 +240,7 @@ Acts as a wrapper for str_word_count().
 
 *Constants*
 The following constants can be used to set the type.
+
 * WORD_COUNT_NUMBER_OF_WORDS (used as defult)
 * WORD_COUNT_ARRAY
 * WORD_COUNT_ASSOCIATIVE_ARRAY
@@ -254,10 +255,10 @@ The following constants can be used to set the type.
  */
 function wordCount(int $format = WORD_COUNT_NUMBER_OF_WORDS, ?string $charList = null): callable
     /**
-     * @param string $string The string to pad out.
+     * @param string $string
      * @return int|array
      */
-    return function (string $string) use ($format, $charList)
+    return function (string $string) use ($format, $charList): int|array
 
 ```
 Examples.
@@ -271,9 +272,10 @@ $wordListPositions = Str\wordCount(WORD_COUNT_ASSOCIATIVE_ARRAY);
 // Get the word count for an array of 
 $articles = [['title' => 'Something', 'content' => 'blah blah.....'],[......],...];
 $wordCounts = array_map(
-    F\pipe(F\getProperty('content'), Str\wordCount(WORD_COUNT_NUMBER_OF_WORDS)), 
+    F\pipe(F\getProperty('content'), Str\wordCount()), 
     $articles
 );
+print_r($wordCounts);
 // [237, 456, 215, 245, 521];
 
 // Use a regular function
