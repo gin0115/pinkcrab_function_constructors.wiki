@@ -128,3 +128,107 @@ print_r($findingNemoAll($nemos)); // 5
 print_r($findingNemoFrom10($nemos)); // 3
 print_r($findingNemoFrom10For10($nemos)); // 2
 ```
+
+___
+## countSubString() : Int -> ( String -> Array|String )
+**Lib\Strings**
+
+Counts the occurances of a defined sub string in any string. Makes use of substr_count and gives access to both offset and length. 
+
+```php 
+<?php 
+/**
+ * String -> Int -> Int|Null -> ( String -> Int )
+ *
+ * @param string $needle The subsring to find
+ * @param int $offset Place to start, defaults to 0 (start)
+ * @param int|null $length Max length after offset to search.
+ */
+function countSubString(
+    string $needle,
+    int $offset = 0,
+    ?int $length = null
+): callable {
+    /**
+     * @param string $haystack
+     * @return int|array
+     */
+    return function (string $haystack) use ($needle, $offset, $length): int
+
+```
+Examples.
+
+```php 
+
+$findingNemoAll = Str\countSubString('Nemo');
+$findingNemoFrom10 = Str\countSubString('Nemo', 10);
+$findingNemoFrom10For10 = Str\countSubString('Nemo', 10, 10);
+
+$nemos = 'Nemo Nemo Nemo Nemo Nemo ' // 25 Chars
+print_r($findingNemoAll($nemos)); // 5
+print_r($findingNemoFrom10($nemos)); // 3
+print_r($findingNemoFrom10For10($nemos)); // 2
+```
+___
+## similarAsBase() : String -> Bool -> ( String -> Int|Float )
+**Lib\Strings**
+
+Returns the similiarlities by defining the CompareWith ($second) in the initial funciton. The returned function then takes the Base ($first) and compares in this order. 
+
+> Uses similar_text($first, $second)
+
+As noted in the PHP docs, a different result can be produced based on order. Please use Str\similarAsComparisson() if you wish to do the check reversed.
+
+```php 
+<?php 
+/**
+ * String -> Bool -> ( String -> Int|Float )
+ *
+ * @param string $base The stirng to act as the base.
+ * @param bool $asPc If set to true will reutrn the percentage match, rather than char count.
+ */
+function similarAsBase(string $base, bool $asPc = false): callable
+{
+    /**
+     * @param string $comparissonString The string to compare against base.
+     * @return int|float
+     */
+    return function (string $comparissonString) use ($base, $asPc)
+
+```
+Examples.
+
+```php 
+
+$compareTheBaseAsChars = Str\similarAsBase("Apple Tree");
+$compareTheBaseAsPC = Str\similarAsBase("Apple Tree", true);
+print_r($compareTheBaseAsChars('APPLE BAG')); // 2 (A & Space)
+print_r($compareTheBaseAsPC('APPLE BAG')); // 21.052631578947 (2 out of 9.5 in total)
+
+// In the above example we are Apple Tree = 10 Chars & APPLE BAG = 9
+
+// As wiuth similar_text we divide the matches by the avg string length (10 + 9 / 2 = 9.5)
+```
+___
+## similarAsComparisson() : String -> Bool -> ( String -> Int|Float )
+**Lib\Strings**
+
+The reverse order of Str\similarAsBase()
+
+```php 
+<?php 
+/**
+ * String -> Bool -> ( String -> Int|Float )
+ *
+ * @param string $base The stirng to act as the base.
+ * @param bool $asPc If set to true will reutrn the percentage match, rather than char count.
+ */
+function similarAsComparisson(string $base, bool $asPc = false): callable
+{
+    /**
+     * @param string $comparissonString The string to compare against base.
+     * @return int|float
+     */
+    return function (string $comparissonString) use ($base, $asPc)
+
+```

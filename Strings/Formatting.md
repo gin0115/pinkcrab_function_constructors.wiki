@@ -287,3 +287,148 @@ $tight5($string);
 // 'ABCDE--F--GHIJK--LMN--OPQ--RST--UV WX--YZ'
 ```
 
+
+___
+## trim() :  String -> ( String -> String )
+**Lib\Strings**
+
+Trims chars defined in the map from either end of a string.
+
+Acts as a wrapper for trim().
+
+```php 
+<?php 
+/**
+ * String -> ( String -> String )
+ *
+ * @param string $mask
+ * @return callable
+ */
+function trim(string $mask = "\t\n\r\0\x0B"): callable
+{
+    /**
+     * @param string $string The string to be trimmed
+     * @return array
+     */
+    return function (string $string) use ($mask): string
+```
+Examples.
+
+```php 
+
+$trimUnderscores = Str\trim("_");
+
+print $trimUnderscores('_______HELLO_________'); // HELLO
+
+```
+
+___
+## lTrim() :  String -> ( String -> String )
+**Lib\Strings**
+
+Trims chars defined in the map from the left of a string.
+
+Acts as a wrapper for ltrim().
+
+```php 
+<?php 
+/**
+ * String -> ( String -> String )
+ *
+ * @param string $mask
+ * @return callable
+ */
+function lTrim(string $mask = "\t\n\r\0\x0B"): callable
+{
+    /**
+     * @param string $string The string to be trimmed
+     * @return array
+     */
+    return function (string $string) use ($mask): string
+```
+Examples.
+
+```php 
+
+$trimUnderscores = Str\lTrim("_");
+
+print $trimUnderscores('_______HELLO_________'); // HELLO_________
+
+```
+___
+## rTrim() :  String -> ( String -> String )
+**Lib\Strings**
+
+Trims chars defined in the map from the left of a string.
+
+Acts as a wrapper for rtrim().
+
+```php 
+<?php 
+/**
+ * String -> ( String -> String )
+ *
+ * @param string $mask
+ * @return callable
+ */
+function rTrim(string $mask = "\t\n\r\0\x0B"): callable
+{
+    /**
+     * @param string $string The string to be trimmed
+     * @return array
+     */
+    return function (string $string) use ($mask): string
+```
+Examples.
+
+```php 
+
+$trimUnderscores = Str\rTrim("_");
+
+print $trimUnderscores('_______HELLO_________'); // _________HELLO
+```
+
+___
+## pad() : Int-> String -> Int -> ( String -> String )
+**Lib\Strings**
+
+Pads a string to predefined length, with a filler and defined direction.
+
+Acts as a wrapper for str_pad().
+
+*Constants*
+The following constants can be used to set the type.
+* STR_PAD_RIGHT (used as defult)
+* STR_PAD_LEFT
+* STR_PAD_BOTH
+
+```php 
+<?php 
+/**
+ * Int -> Stirng -> Int -> ( String -> String )
+ *
+ * @param int $length Max length to make string.
+ * @param string $padContent The value to padd the stirng with (defulats to ' ')
+ * @param int $type How to pad, please use these constants. STR_PAD_RIGHT|STR_PAD_LEFT|STR_PAD_BOTH
+ */
+function pad(int $length, string $padContent = ' ', int $type = STR_PAD_RIGHT): callable
+{
+    /**
+     * @param string $string The string to pad out.
+     * @return string
+     */
+    return function (string $string) use ($length, $padContent, $type): string
+```
+Examples.
+
+```php 
+
+$left = Str\pad(10, '.', STR_PAD_LEFT);
+$right = Str\pad(10, '_', STR_PAD_RIGHT); // Right is defaut, so can use. Str\pad(10, '_')
+$both = Str\pad(10, '\'', STR_PAD_BOTH);
+
+
+print $left('--'); // ........HI
+print $both('--'); // HI________
+print $right('--'); // ''''HI''''
+```
