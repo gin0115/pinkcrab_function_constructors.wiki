@@ -4,6 +4,7 @@ Throughout the docs and the codebase we use elm/ml style annotaions. These shoul
 On the whole they are pretty straight forward, they just take a little getting used to.
 
 > Int -> Int 
+
 This is pretty simple annotation, what we have here is a function that takes an Int and returns an int. Coulbe Int -> String, this would take a Int and return a string.
 
 ```php
@@ -17,6 +18,7 @@ print addFive(5); // 10
 ```
 ___
 > Int -> ( Int -> String ) 
+
 In this example, we have a function which we pass in an Int and it returns a fucntion (the brackets denote function). The function returned would take an Int and return a String.
 
 ```php
@@ -34,6 +36,7 @@ print $addTenPoints(63); // 73pts
 ```
 ___
 > Int -> String -> Bool -> ( String -> String ) 
+
 Like above here we have a function which takes 3 parameters (Int, String, Bool) and return a function which takes a string and return a string. The Str\wordWrap() function does this.
 ```php
 <?php
