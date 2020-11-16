@@ -40,6 +40,6 @@ All String Functions
 | **translateWith()**        | [Sub Strings](Strings/Sub_Strings)               |               Array[String] -> ( String -> String ) |
 | **trim()**                 | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **vSprintf()**             | [Formatting](Strings/Formatting)                 |               Array[String] -> ( String -> String ) |
-| **wordCount()**            | [Sub Strings](Strings/Sub_Strings)               |     Int -> String\|Null -> ( String -> Int `|` Array ) |
+| **wordCount()**            | [Sub Strings](Strings/Sub_Strings)               |     Int -> String`|`Null -> ( String -> Int `|` Array ) |
 | **wordWrap()**             | [Formatting](Strings/Formatting)                 |       Int -> String -> Bool -> ( String -> String ) |
 | **wrap()**                 | [Formatting](Strings/Formatting)                 |      String -> String\|Null -> ( String -> String ) |
