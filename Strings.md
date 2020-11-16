@@ -33,7 +33,7 @@ All String Functions
 | **similarAsBase()**        | [Sub Strings](Strings/Sub_Strings)               |          String -> Bool -> ( String -> Int⎮Float ) |
 | **similarAsComparisson()** | [Sub Strings](Strings/Sub_Strings)               |          String -> Bool -> ( String -> Int⎮Float ) |
 | **split()**                | [Split & Concatinate](Strings/Split_Concatinate) |               String -> ( String -> Array[String] ) |
-| **splitPattern()**         | [Split & Concatinate](Strings/Split_Concatinate) |                 String -> ( String -> Array[String] | Null ) |
+| **splitPattern()**         | [Split & Concatinate](Strings/Split_Concatinate) |                 String -> ( String -> Array[String]|Null ) |
 | **startsWith()**           | [Contains & Replace](Strings/Contains_Replace)   |                        String -> ( String -> Bool ) |
 | **stripTags()**            | [Formatting](Strings/Formatting)                 |                String⎮Null -> ( String -> String ) |
 | **tagWrap()**              | [Formatting](Strings/Formatting)                 |      String -> String⎮Null -> ( String -> String ) |
