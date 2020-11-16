@@ -6,7 +6,7 @@ All String Functions
 
 
 
-| Function                   | File                                             |                                          Annotation |
+| Function                   | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
 | **addSlashes()**           | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **append()**               | [Split & Concatinate](Strings/Split_Concatinate) |                      String -> ( String -> String ) |
