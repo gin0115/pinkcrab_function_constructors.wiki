@@ -14,22 +14,22 @@ All String Functions
 | **chunk()**                | [Formatting](Strings/Formatting)                 |               Int -> String -> ( String -> String ) |
 | **contains()**             | [Contains & Replace](Strings/Contains_Replace)   |                        String -> ( String -> Bool ) |
 | **containsPattern()**      | [Contains & Replace](Strings/Contains_Replace)   |                        String -> ( String -> Bool ) |
-| **countChars()**           | [Sub Strings](Strings/Sub_Strings)               |          Int -> ( String -> Array[String]|String ) |
+| **countChars()**           | [Sub Strings](Strings/Sub_Strings)               |                    Int -> ( String -> Array[String] | String ) |
 | **countSubString()**       | [Sub Strings](Strings/Sub_Strings)               |          Int -> ( String -> Array[String]\|String ) |
 | **endsWith()**             | [Contains & Replace](Strings/Contains_Replace)   |                        String -> ( String -> Bool ) |
 | **findToReplace()**        | [Contains & Replace](Strings/Contains_Replace)   |        String -> ( String ) -> ( String -> String ) |
 | **firstChar()**            | [Sub Strings](Strings/Sub_Strings)               |                String -> ( String -> String\|null ) |
 | **firstPosistion()**       | [Sub Strings](Strings/Sub_Strings)               | String -> Int -> Bool -> ( String -> String\|null ) |
 | **firstSubString()**       | [Sub Strings](Strings/Sub_Strings)               |         String -> Int -> ( String -> String\|null ) |
+| **lTrim()**                | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **lastChar()**             | [Sub Strings](Strings/Sub_Strings)               |                String -> ( String -> String\|null ) |
 | **lastPosistion()**        | [Sub Strings](Strings/Sub_Strings)               | String -> Int -> Bool -> ( String -> String\|null ) |
-| **lTrim()**                | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **pad()**                  | [Formatting](Strings/Formatting)                 |        Int -> String -> Int -> ( String -> String ) |
 | **prepend()**              | [Split & Concatinate](Strings/Split_Concatinate) |                      String -> ( String -> String ) |
+| **rTrim()**                | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **repeat()**               | [Formatting](Strings/Formatting)                 |                         Int -> ( String -> String ) |
 | **replaceSubString()**     | [Sub Strings](Strings/Sub_Strings)               |  String -> Int -> Int\|Null -> ( String -> String ) |
 | **replaceWith()**          | [Contains & Replace](Strings/Contains_Replace)   |            String -> String -> ( String -> stirng ) |
-| **rTrim()**                | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **similarAsBase()**        | [Sub Strings](Strings/Sub_Strings)               |          String -> Bool -> ( String -> Int\|Float ) |
 | **similarAsComparisson()** | [Sub Strings](Strings/Sub_Strings)               |          String -> Bool -> ( String -> Int\|Float ) |
 | **split()**                | [Split & Concatinate](Strings/Split_Concatinate) |               String -> ( String -> Array[String] ) |
