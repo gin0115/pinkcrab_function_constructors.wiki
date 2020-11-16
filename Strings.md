@@ -7,7 +7,7 @@ All String Functions
 
 
 | Function                   | File                                             |                                          Annotation |
-| -------------------------- | ------------------------------------------------ | --------------------------------------------------: |
+| -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
 | **addSlashes()**           | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
 | **append()**               | [Split & Concatinate](Strings/Split_Concatinate) |                      String -> ( String -> String ) |
 | **asUrl()**                | [Formatting](Strings/Formatting)                 |      String -> String⎮Null -> ( String -> String ) |
