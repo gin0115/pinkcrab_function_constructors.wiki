@@ -128,47 +128,6 @@ print_r($findingNemoAll($nemos)); // 5
 print_r($findingNemoFrom10($nemos)); // 3
 print_r($findingNemoFrom10For10($nemos)); // 2
 ```
-
-___
-## countSubString() : Int -> ( String -> Array|String )
-**Lib\Strings**
-
-Counts the occurances of a defined sub string in any string. Makes use of substr_count and gives access to both offset and length. 
-
-```php 
-<?php 
-/**
- * String -> Int -> Int|Null -> ( String -> Int )
- *
- * @param string $needle The subsring to find
- * @param int $offset Place to start, defaults to 0 (start)
- * @param int|null $length Max length after offset to search.
- */
-function countSubString(
-    string $needle,
-    int $offset = 0,
-    ?int $length = null
-): callable {
-    /**
-     * @param string $haystack
-     * @return int|array
-     */
-    return function (string $haystack) use ($needle, $offset, $length): int
-
-```
-Examples.
-
-```php 
-
-$findingNemoAll = Str\countSubString('Nemo');
-$findingNemoFrom10 = Str\countSubString('Nemo', 10);
-$findingNemoFrom10For10 = Str\countSubString('Nemo', 10, 10);
-
-$nemos = 'Nemo Nemo Nemo Nemo Nemo ' // 25 Chars
-print_r($findingNemoAll($nemos)); // 5
-print_r($findingNemoFrom10($nemos)); // 3
-print_r($findingNemoFrom10For10($nemos)); // 2
-```
 ___
 ## similarAsBase() : String -> Bool -> ( String -> Int|Float )
 **Lib\Strings**
