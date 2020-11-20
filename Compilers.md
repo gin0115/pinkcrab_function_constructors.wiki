@@ -273,7 +273,7 @@ $simplePost = $simplePostCreatorObject($data);
 echo $simplePost->id;  //123
 echo $simplePost->title // Lorem ipsum dolor
 echo $simplePost->url // https://www.url.tld/post/123/lorem-ipsum-dolor
-echo $simplePost->author // SAM SMITH (Capitalise thans to the pipeR & strtoupper())
+echo $simplePost->author // SAM SMITH (Capitalise thanks to the pipeR & strtoupper())
 echo $simplePost->always // ALWAYS
 echo $simplePost->totalShares // 1591 (Again using pipeR() but with array_sum() )
 
