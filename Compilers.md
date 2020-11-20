@@ -243,6 +243,12 @@ $data = [
         ],
         'url' => 'https://www.url.tld/post/123/lorem-ipsum-dolor'
     ],
+    'comments' => [...],
+    'shares' => [
+        'facebook' => 125,
+        'twitter' => 1458,
+        'instagram' => 8
+    ]
 ];
 
 // Create the encoder.
@@ -254,6 +260,7 @@ $encoder = array(
     Func\encodeProperty('title', Func\pluckProperty('post', 'title')),
     Func\encodeProperty('url', Func\pluckProperty('post', 'url')),
     Func\encodeProperty('author', Func\pipeR('strtoupper', Func\pluckProperty('post', 'author', 'displayName'))),
+    Func\encodeProperty('totalShares', Func\pipeR('array_sum', Func\getProperty('shares'))),
     Func\encodeProperty('always', Func\always('ALWAYS')),
 );
 
@@ -268,6 +275,7 @@ echo $simplePost->title // Lorem ipsum dolor
 echo $simplePost->url // https://www.url.tld/post/123/lorem-ipsum-dolor
 echo $simplePost->author // SAM SMITH (Capitalise thans to the pipeR & strtoupper())
 echo $simplePost->always // ALWAYS
+echo $simplePost->totalShares // 1591 (Again using pipeR() & array_sum() )
 
 // This can also be used with array_map
 $simplePosts = array_map($simplePostCreatorObject, [/* array of post models. */])
