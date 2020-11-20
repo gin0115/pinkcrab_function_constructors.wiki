@@ -275,7 +275,7 @@ echo $simplePost->title // Lorem ipsum dolor
 echo $simplePost->url // https://www.url.tld/post/123/lorem-ipsum-dolor
 echo $simplePost->author // SAM SMITH (Capitalise thans to the pipeR & strtoupper())
 echo $simplePost->always // ALWAYS
-echo $simplePost->totalShares // 1591 (Again using pipeR() & array_sum() )
+echo $simplePost->totalShares // 1591 (Again using pipeR() but with array_sum() )
 
 // This can also be used with array_map
 $simplePosts = array_map($simplePostCreatorObject, [/* array of post models. */])
