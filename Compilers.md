@@ -232,12 +232,12 @@ Examples.
 <?php
 // Source 
 $data = [
-    'post' => (object)[
+    'post' => [
         'id' => 123,
         'title' => 'Lorem ipsum dolor',
         'content' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique iste voluptatum sequi. Officia dignissimos minus ipsum odit, facilis voluptatibus veniam enim molestiae ipsam quae temporibus porro necessitatibus quia non mollitia!',
         'date' => (new DateTime())->format('d/m/yy H:m'),
-        'author' => (object)[
+        'author' => [
             'userName' => 'someUser12',
             'displayName' => 'Sam Smith'
         ],
