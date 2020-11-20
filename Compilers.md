@@ -231,7 +231,7 @@ Examples.
 ```php 
 <?php
 // Source 
-$data = (object)[
+$data = [
     'post' => (object)[
         'id' => 123,
         'title' => 'Lorem ipsum dolor',
