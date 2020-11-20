@@ -208,7 +208,7 @@ The recordEncoder can be used to build a single record, or used in conjuction wi
 ```php 
 <?php 
 /**
- * ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( A -> Object|Array[B] )
+ * ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( Object|Array[A] -> Object|Array[B] )
  *
  * @param  array|object $dataType
  * @return callable
