@@ -193,7 +193,7 @@ $floatAccumulator = $floatAccumulator(-1.5);
 print_r($floatAccumulator()); // 3
 ```
 
-## recordEncoder() : ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( A -> Object|Array[B] )
+## recordEncoder() : ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( Object|Array[A] -> Object|Array[B] )
 **Lib\General**
 
 The recordEncoder allows the construction of arrays, stdClass and other objects with public properties. 
