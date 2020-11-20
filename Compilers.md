@@ -229,6 +229,7 @@ function recordEncoder($dataType): callable
 Examples.
 
 ```php 
+<?php
 // Source 
 $data = (object)[
     'post' => (object)[
