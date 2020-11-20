@@ -192,3 +192,83 @@ $floatAccumulator = $floatAccumulator(-1.5);
 
 print_r($floatAccumulator()); // 3
 ```
+
+## recordEncoder() : ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( A -> Object|Array[B] )
+**Lib\General**
+
+The recordEncoder allows the construction of arrays, stdClass and other objects with public properties. 
+
+### Useage
+* The encoder is built by defininig the record (object/array) to construct. 
+* This then reutrns a callable for passing in a collection of encodeProperty($key, $value) functions. 
+* This then returns a final callable which we pass our source data (array/object) into.
+
+The recordEncoder can be used to build a single record, or used in conjuction with a call_user_func or array_map.
+
+```php 
+<?php 
+/**
+ * ( Array|Object ) ->  ( ...( String -> ( A -> B ) ) ) -> ( A -> Object|Array[B] )
+ *
+ * @param  array|object $dataType
+ * @return callable
+ */
+function recordEncoder($dataType): callable
+
+    /**
+     * @param callable ...$encoders encodeProperty() functions.
+     * @return callable
+     */
+    return function (...$encoders) use ($dataType): callable 
+        /**
+         * @param mixed $data The data to pass through the encoders.
+         * @return array|object The encoded object/array.
+         */
+        return function ($data) use ($dataType, $encoders)
+```
+Examples.
+
+```php 
+// Source 
+$data = (object)[
+    'post' => (object)[
+        'id' => 123,
+        'title' => 'Lorem ipsum dolor',
+        'content' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique iste voluptatum sequi. Officia dignissimos minus ipsum odit, facilis voluptatibus veniam enim molestiae ipsam quae temporibus porro necessitatibus quia non mollitia!',
+        'date' => (new DateTime())->format('d/m/yy H:m'),
+        'author' => (object)[
+            'userName' => 'someUser12',
+            'displayName' => 'Sam Smith'
+        ],
+        'url' => 'https://www.url.tld/post/123/lorem-ipsum-dolor'
+    ],
+];
+
+// Create the encoder.
+$objectBuilder = Func\recordEncoder(new stdClass());
+
+// Create our array of property encoders.
+$encoder = array(
+    Func\encodeProperty('id', Func\pluckProperty('post', 'id')),
+    Func\encodeProperty('title', Func\pluckProperty('post', 'title')),
+    Func\encodeProperty('url', Func\pluckProperty('post', 'url')),
+    Func\encodeProperty('author', Func\pipeR('strtoupper', Func\pluckProperty('post', 'author', 'displayName'))),
+    Func\encodeProperty('always', Func\always('ALWAYS')),
+);
+
+// Build the final encoder.
+$simplePostCreatorObject = $objectBuilder(...$encoder);
+
+// This can now be used.
+$simplePost = $simplePostCreatorObject($data);
+
+echo $simplePost->id;  //123
+echo $simplePost->title // Lorem ipsum dolor
+echo $simplePost->url // https://www.url.tld/post/123/lorem-ipsum-dolor
+echo $simplePost->author // SAM SMITH (Capitalise thans to the pipeR & strtoupper())
+echo $simplePost->always // ALWAYS
+
+// This can also be used with array_map
+$simplePosts = array_map($simplePostCreatorObject, [/* array of post models. */])
+```
+If used with pluckProperty(), a tree of arrays and/or objects can be traversed. if any reutrn null, the value will be null.
