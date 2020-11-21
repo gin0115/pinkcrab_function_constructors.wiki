@@ -252,16 +252,16 @@ $data = [
 ];
 
 // Create the encoder.
-$objectBuilder = Func\recordEncoder(new stdClass());
+$objectBuilder = F\recordEncoder(new stdClass());
 
 // Create our array of property encoders.
 $encoder = array(
-    Func\encodeProperty('id', Func\pluckProperty('post', 'id')),
-    Func\encodeProperty('title', Func\pluckProperty('post', 'title')),
-    Func\encodeProperty('url', Func\pluckProperty('post', 'url')),
-    Func\encodeProperty('author', Func\pipeR('strtoupper', Func\pluckProperty('post', 'author', 'displayName'))),
-    Func\encodeProperty('totalShares', Func\pipeR('array_sum', Func\getProperty('shares'))),
-    Func\encodeProperty('always', Func\always('ALWAYS')),
+    F\encodeProperty('id', F\pluckProperty('post', 'id')),
+    F\encodeProperty('title', F\pluckProperty('post', 'title')),
+    F\encodeProperty('url', F\pluckProperty('post', 'url')),
+    F\encodeProperty('author', F\pipeR('strtoupper', F\pluckProperty('post', 'author', 'displayName'))),
+    F\encodeProperty('totalShares', F\pipeR('array_sum', F\getProperty('shares'))),
+    F\encodeProperty('always', F\always('IM A STATIC VALUE')),
 );
 
 // Build the final encoder.
@@ -274,7 +274,7 @@ echo $simplePost->id;  //123
 echo $simplePost->title // Lorem ipsum dolor
 echo $simplePost->url // https://www.url.tld/post/123/lorem-ipsum-dolor
 echo $simplePost->author // SAM SMITH (Capitalise thanks to the pipeR & strtoupper())
-echo $simplePost->always // ALWAYS
+echo $simplePost->always // IM A STATIC VALUE
 echo $simplePost->totalShares // 1591 (Again using pipeR() but with array_sum() )
 
 // This can also be used with array_map
