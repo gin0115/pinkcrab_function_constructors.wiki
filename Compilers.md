@@ -1,4 +1,6 @@
-# Compilers
+| []()  |   |
+|:------:|-------:|
+| **Compilers** | [Home](Home) : [Arrays](Arrays) : [Strings](Strings) : [Numbers](Numbers) : [Composition](Composition) : [Function Index](Index) |
 
 We have a range of functions which can be used to compile arrays, string, accumulators and more. All of the compilers are immutable, so can be passed around as variables without worrying about side effects.
 
