@@ -1,12 +1,13 @@
 
 # PinkCrab::Function Constructors
-[Home](../Home) | [Arrays](../Arrays) | [Strings](../Strings) | [Numbers](../Numbers) | [Annotations](../Annoations) | [Function Index](../Index)
 
-**Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
+
+ > 
 
 | []()  |   |
 |------|-------:|
-| Row 1 | row 2 |
+| Row 1 | [Home](../Home) | [Arrays](../Arrays) | [Strings](../Strings) | [Numbers](../Numbers) | [Annotations](../Annoations) | [Function Index](../Index) |
+| **Strings** | [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings) |
 
 | Function                   | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
