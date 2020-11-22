@@ -160,9 +160,7 @@ Example.
 
 ```php 
 <?php
-$source = [
-    'hi', 'there', 'how', 'are', 'you', 3, 12.7, true, null
-];
+$source = [ 'hi', 'there', 'how', 'are', 'you', 3, 12.7, true, null ];
 
 // Create 2 different formats
 $noSpacing = Arr\toString();
