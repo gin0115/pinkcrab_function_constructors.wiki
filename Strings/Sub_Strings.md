@@ -5,7 +5,6 @@
 **Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 
-| Function                   | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
 | **addSlashes()**           | [Formatting](Strings/Formatting)                 |  |
 
