@@ -1,8 +1,9 @@
-# Strings
+| []()  |   |
+|:------:|-------:|
+| **Strings** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Composition](../Composition) : [Function Index](../Index) |
 
-[Home](../Home) > **[Strings](../Strings)** > [Formatting](Strings/Formatting) | [Contains & Replace](Strings/Contains_Replace) | [Split & Concatinate](Strings/Split_Concatinate) | [Sub Strings](Strings/Sub_Strings)
-
-All String Functions
+**Strings** \> [Formatting](Formatting) : [Contains & Replace](Contains_Replace) : [Split & Concatinate](Split_Concatinate) : [Sub Strings](Sub_Strings) 
+___
 
 
 
