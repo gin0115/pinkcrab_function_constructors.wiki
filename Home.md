@@ -1,6 +1,6 @@
 | []()  |   |
 |:------:|-------:|
-| **FunctionConstructors** | [Home](Home) : [Arrays](Arrays) : [Strings](Strings) : [Numbers](Numbers) : [Composition](Composition) : [Function Index](Index) |
+| **FunctionConstructors** | [Home](Home) • [Arrays](Arrays) • [Strings](Strings) • [Numbers](Numbers) • [Composition](Composition) • [Comparisons](Comparisons) • [Function Index](Index) |
 
 This is a libary of functions to make doing Functional operations with the standard PHP libray a little easier. Aside from the collection of "Partial Applicaion" wrappers to the standard libray, we have some helper functions too. 
 
