@@ -7,7 +7,7 @@ ___
 
 A selection of general functions for working with arrays.
 ___
-## pushHead() : ( array[a] ) -> ( b -> array[b,a] )
+## pushHead() : Array[A] -> ( B -> Array[B,A] )
 **Lib\Arrays**
 
 Pushes an item to the head(start) of an array.
@@ -15,9 +15,11 @@ Pushes an item to the head(start) of an array.
 ```php 
 <?php 
 /**
+ *  Array[A] -> ( B -> Array[B,A] )
+ *
  * @param array $array
  * @return callable
- * @annotaion: ( array[a] ) -> ( b -> array[b,a] )
+ * @annotaion: 
  */
 function pushHead(array $array): callable
 {
@@ -27,7 +29,11 @@ function pushHead(array $array): callable
      */
     return function ($value) use ($array): array
 
-// Example
+```
+Example.
+
+```php 
+<?php
 $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
@@ -47,20 +53,24 @@ Pushes an item to the tail(end) of an array.
 
 ```php 
 <?php 
-/**
+/** 
+ *  Array[A] -> ( B -> Array[B,A] )
+ *
  * @param array $array
  * @return callable
- * @annotaion: array[a] -> ( b -> array[a,b] )
  */
 function pushTail(array $array): callable
-{
     /**
      * @param mixed $value Adds value start of array.
      * @return array New array with value on head.
      */
     return function ($value) use ($array): array
 
-// Example
+```
+Example.
+
+```php 
+<?php
 $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
@@ -87,7 +97,11 @@ Takes the first value from an array, doesnt alter the intial array.
  */
 function head(array $array): mixed
 
-// Example
+```
+Example.
+
+```php 
+<?php
 $nums = [2,3,4,5,6];
 print_r( Arr\head($nums) ); //  2
 
@@ -108,9 +122,52 @@ Takes the first value from an array, doesnt alter the intial array.
  */
 function tail(array $array): mixed
 
-// Example
+```
+Example.
+
+```php 
+<?php
 $nums = [2,3,4,5,6];
 print_r( Arr\tail($nums) ); //  6
 
 print_r( Arr\tail([]) ); //  null
+```
+___
+## toString() : String|Null -> ( Array[String] -> String )
+**Lib\Arrays**
+
+Creates a function for concatinating an array with a predefined glue. Uses join(), so none string values are cast to string as normal.
+
+```php 
+<?php 
+/**
+ * String|Null -> ( Array[String] -> String )
+ *
+ * @param string|null $glue The string to join each element. If null, will be no seperation between elements.
+ * @return callable
+ *
+ */
+function toString(?string $glue = null): callable
+{
+    /**
+     * @param array $array Array join
+     * @return string.
+     */
+    return function (array $array) use ($glue): string
+
+```
+Example.
+
+```php 
+<?php
+$source = [
+    'hi', 'there', 'how', 'are', 'you', 3, 12.7, true, null
+];
+
+// Create 2 different formats
+$noSpacing = Arr\toString();
+$withSpacing = Arr\toString(' ');
+print_r( $noSpacing($source) ); // hitherehowareyou312.71
+
+print_r( $withSpacing($source) ); // hi there how are you 3 12.7 1 
 ```
