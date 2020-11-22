@@ -72,7 +72,7 @@ print_r($inPairs( $names )); //  [["James Smith", "Betty Jones"],["Jane Power", 
 
 ```
 ___
-## column() : ( string -> string|null ) -> ( array -> array )
+## column() : String -> String|Null -> ( Array[AB] -> Array[A] )
 **Lib\Arrays**
 
 Extract a column from an array, using an additional coloumn as a key if necessary.
@@ -109,7 +109,7 @@ print_r($byUserRef( $names )); //  ['smi2' => 'James Smith, 'jon4' => 'Betty Jon
 ```
 
 ___
-## flattenByN() : ( int|null ) -> ( array -> array )
+## flattenByN() : Int|Null  -> ( Array[][A] -> Array[A] )
 **Lib\Arrays**
 
 Array flatten is probably one of the most common functions for arrays for developers and frameworks to introduce. flattenByN() takes the common array_flatten and gives the option to set the number of nodes to flatten to.
@@ -123,7 +123,7 @@ If you wish to apply a mapper to each node as its flattened, please see flatMap(
 /**
  * @param int|null $n Depth of nodes to flatten. If null will flatten to n
  * @return callable
- * @annoation : ( int|null ) -> ( array -> array )
+ * @annoation : Int|Null  -> ( Array[][A] -> Array[A] )
  */
 function flattenByN(?int $n = null): callable
 {
@@ -151,7 +151,7 @@ print_r($depthN( $example )); //  [1,2,3,4,5,6,7,8,9]
 ```
 
 ___
-## replace() : ( ...array[b] ) -> ( array[a] -> array[a|b] )
+## replace() : ...Array[B] -> ( Array[A] -> Array[A|B] )
 **Lib\Arrays**
 
 Acts as a wrapper for **array_replace()**, where you can pass in arrays of values to repplace with. 
@@ -167,7 +167,7 @@ Uses the keys from the arrays passed in with replacements to denote where to upd
  * @return callable
  * @annoation : ( ...array[b] ) -> ( array[a] -> array[a|b] )
  */
-function replaceRecursive(array ...$with): callable
+function replace(array ...$with): callable
 {
 	/**
 	 * @param array $array The array to have elements replaced from.
@@ -225,7 +225,7 @@ print_r($replaceItems( $base )); //  ['citrus'  => [ 'pineapple'],'berries' => [
 ```
 
 ___
-## sumWhere() : ( a -> int|float ) -> ( array -> int|float )
+## sumWhere() : ( A -> Int|Float ) -> ( Array[A] -> Int|Float )
 **Lib\Arrays**
 
 Allows you to pass a funciton which can be used to extract a value from an array element and use that to do a sum of all elements in an array.
