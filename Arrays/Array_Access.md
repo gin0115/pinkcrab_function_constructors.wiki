@@ -166,8 +166,8 @@ $source = [
 
 // Create 2 different formats
 $noSpacing = Arr\toString();
-$withSpacing = Arr\toString(' ');
 print_r( $noSpacing($source) ); // hitherehowareyou312.71
 
+$withSpacing = Arr\toString(' ');
 print_r( $withSpacing($source) ); // hi there how are you 3 12.7 1 
 ```
