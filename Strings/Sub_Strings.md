@@ -1,10 +1,11 @@
 
-# PinkCrab::Function Constructors
+
 [Home](../Home) | [Arrays](../Arrays) | [Strings](../Strings) | [Numbers](../Numbers) | [Annotations](../Annoations) | [Function Index](../Index)
 
 **Strings** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
 
 
+| # PinkCrab::Function Constructors                  | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
 | **addSlashes()**           | [Formatting](Strings/Formatting)                 |  |
 
