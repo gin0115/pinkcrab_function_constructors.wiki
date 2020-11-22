@@ -39,7 +39,7 @@ print_r($groupByFirstLetter( $names )); //  ["J" => ["James Smith", "Jane Power"
 
 ```
 ___
-## chunk() : ( int -> bool ) -> ( array -> array )
+## chunk() : Int -> Bool  -> ( Array[A] -> Array[][A] )
 **Lib\Arrays**
 
 Chunk any array into any sized sub arrays, useful for preparing batch processes. 
@@ -48,6 +48,8 @@ Chunk any array into any sized sub arrays, useful for preparing batch processes.
 ```php 
 <?php 
 /**
+ * Int -> Bool  -> ( Array[A] -> Array[][A] ) 
+ *
  * @param int $count The max size of each chunk.
  * @param bool $preserveKeys Should inital keys be kept. Default false.
  * @return callable

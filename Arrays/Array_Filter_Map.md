@@ -7,7 +7,7 @@ ___
 
 Map and Filter are the most common functional patterns that can be done in most programming language. While PHP's array_filter and array_map are very flexible, they can get long winded if you want to allow various options.
 ___
-## filter() : ( a -> bool ) -> ( array[a|b] -> array[a|empty] )
+## filter() : ( A -> Bool ) -> ( Array[A|B] -> Array[A|Empty] )
 **Lib\Arrays**
 
 Just acts as wrapper for array_filter allowing for partial application and currying.
@@ -17,7 +17,7 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 /**
  * @param callable $callable The function to apply to the array.
  * @return callable
- * @annoation : ( a -> bool ) -> ( array[a|b] -> array[a|empty] )
+ * @annoation : ( A -> Bool ) -> ( Array[A|B] -> Array[A|Empty] )
  */
 function filter(callable $callable): callable
 {
@@ -38,7 +38,7 @@ print_r($isSmith( $names )); //  ["James Smith", "Rebecca Smith"]
 
 ```
 ___
-## filterOr() : ( ...(a -> bool) ) -> ( array[ab] -> array[a|null] )
+## filterOr() : ( ...( A -> Bool) ) -> ( Array[Ab] -> Array[A|Null] )
 **Lib\Arrays**
 
 Alows the passing of multiple callbacks to create a custom array filter. This will return true if any of the callables are matched. The callables are called in the order they are passed, so it sometimes pays to pass the cheaper (operationally) conditionals in first.
@@ -48,7 +48,7 @@ Alows the passing of multiple callbacks to create a custom array filter. This wi
 /**
  * @param callable ...$callables
  * @return callable
- * @annoation : ( ...(a -> bool) ) -> ( array[ab] -> array[a|null] )
+ * @annoation : ( ...( A -> Bool) ) -> ( Array[Ab] -> Array[A|Null] )
  */
 function filterOr(callable ...$callables): callable
 {
@@ -73,7 +73,7 @@ print_r($isSmithOrJones( $names )); //  ["James Smith", "Betty Jones", "Rebecca 
 
 ```
 ___
-## filterAnd() : ( ...(a -> bool) ) ->  ( array[ab] -> array[a|null] )
+## filterAnd() : ( ...( A -> Bool) ) ->  ( Array[Ab] -> Array[A|Null] )
 **Lib\Arrays**
 
 The filterOr, filterAnd takes a collection of callbacks to create a custom filter. Unlike filterOr, this requires that all conditionals pass.
@@ -83,7 +83,7 @@ The filterOr, filterAnd takes a collection of callbacks to create a custom filte
 /**
  * @param callable ...$callables
  * @return callable
- * @annoation : ( ...(a -> bool) ) -> ( array[ab] -> array[a|null] )
+ * @annoation : ( ...( A -> Bool) ) -> ( Array[Ab] -> Array[A|Null] )
  */
 function filterAnd(callable ...$callables): callable
 {
@@ -108,7 +108,7 @@ print_r($isSamAndPower( $names )); //  ["Sam Power"]
 
 ```
 ___
-## filterFirst() : (a -> bool) -> (array[ab] -> a|null)
+## filterFirst() : ( A -> Bool ) -> ( Array[A|B] -> Array[A⎮Empty] )
 **Lib\Arrays**
 
 Applies the filter passed to an array and returns the first value. The array must be sorted first, as fiterFirst() doenst do any sorting.
@@ -118,7 +118,7 @@ Applies the filter passed to an array and returns the first value. The array mus
 /**
  * @param callable $func
  * @return callable
- * @annoation : (a -> bool) -> (array[ab] -> a|null)
+ * @annoation :( A -> Bool ) -> ( Array[A|B] -> Array[A⎮Empty] )
  */
 function filterFirst(callable $func): callable
 {
@@ -141,8 +141,8 @@ $firstSmith = Arr\filterFirst(
 print_r($firstSmith( $names )); //  ["Sam Smith"]
 
 ```
-___
-## filterLast() : (a -> bool) -> (array[ab] -> a|null)
+___ 
+## filterLast() : ( A -> Bool ) -> ( Array[Ab] -> Array[A⎮Empty])
 **Lib\Arrays**
 
 Like filter first, but returns the last element or null.
@@ -152,7 +152,7 @@ Like filter first, but returns the last element or null.
 /**
  * @param callable $func
  * @return callable
- * @annoation : (a -> bool) -> (array[ab] -> a|null)
+ * @annoation : ( A -> Bool ) -> ( Array[Ab] -> Array[A⎮Empty])
  */
 function filterLast(callable $func): callable
 {
@@ -176,7 +176,7 @@ print_r($lastSmith( $names )); //  ["Rebecca Smith"]
 
 ```
 ___
-## filterMap() : ( a -> bool ) -> ( a -> b ) -> ( array[a|b] -> [b|null] )
+## filterMap() : ( A -> Bool ) -> ( A -> B ) -> ( Array[A|B] -> [B|Empty] )
 **Lib\Arrays**
 
 Takes an array, applies a filter function, then runs the resulting array through an a map function.
@@ -187,7 +187,7 @@ Takes an array, applies a filter function, then runs the resulting array through
  * @param callable $filter Function to of filter contents
  * @param callable $map Function to map results of filter funciton.
  * @return callable
- * @annoation : ( a -> bool ) -> ( a -> b ) -> ( array[a|b] -> [b|null] )
+ * @annoation : ( A -> Bool ) -> ( A -> B ) -> ( Array[A|B] -> [B|Empty] )
  */
 function filterMap(callable $filter, callable $map): callable
 {
@@ -215,7 +215,7 @@ print_r($doubledEvenNumbers( $nums )); //  [4,8,12,16,18,20]
 
 ```
 ___
-## map() : ( a -> b ) -> ( array[a] -> array[b] )
+## map() : ( A -> B ) -> ( Array[A] -> Array[B] )
 **Lib\Arrays**
 
 Just acts as wrapper for array_filter allowing for partial application and currying.
@@ -223,9 +223,11 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 ```php 
 <?php 
 /**
+ *
+ * ( A -> B ) -> ( Array[A] -> Array[B] )
+ *
  * @param callable $func Callback to apply to each element in array.
  * @return callable
- * @annoation : ( a -> b ) -> ( array[a] -> array[b] )
  */
 function map(callable $func): callable
 {
@@ -273,7 +275,7 @@ print_r($doFizzBuzz(range(1, 24)));
 */
 ```
 ___
-## mapKey() : ( a -> b ) -> ( array -> array )
+## mapKey() : ( A -> B ) -> ( Array[A] -> Array[A] )
 **Lib\Arrays**
 
 Just acts as wrapper for array_filter allowing for partial application and currying.
@@ -281,9 +283,11 @@ Just acts as wrapper for array_filter allowing for partial application and curry
 ```php 
 <?php 
 /**
+ * ( A -> B ) -> ( Array[A] -> Array[A] )
+ *
  * @param callable $func
  * @return callable{
- * @annoation : ( a -> b ) -> ( array -> array )
+ * @annoation : ( A -> B ) -> ( Array[A] -> Array[A] )
  */
 function mapKey(callable $func): callable
 {
@@ -312,7 +316,7 @@ print_r( $makeAs_Bs($data) ); //  ['b'=>2,'c'=>3]
 
 ```
 ___
-## mapWith() : ( (a -> ...b -> c) -> ...b ) -> ( array -> array )
+## mapWith() : ( A -> Array[B] ) -> ...B  -> ( Array[A] -> Array[AB] )
 **Lib\Arrays**
 
 This allows the passing of additional data into an array map. The passed data can be any type is as variadics. 
@@ -322,9 +326,10 @@ This is very useful for mapping objects/array with data only avliable at runtime
 ```php 
 <?php 
 /**
+ * ( A -> Array[B] ) -> ...B  -> ( Array[A] -> Array[AB] )
+ *
  * @param callable $func
  * @return callable
- * @annoation : ( (a -> b) -> ...c ) -> ( array -> array )
  */
 function mapWith(callable $func, ...$data): callable
 {
@@ -353,7 +358,7 @@ print_r( $mapWithStuff($names) ); //  [['name'=>'James, 'a'=>'foo_James', 'b'=>b
 ```
 ___
 
-## flatMap() : ( (array -> array) -> int|null ) -> ( array -> array )
+## flatMap() : ( A -> B ) -> Int|Null  -> ( Array[][A] -> Array[B] )
 **Lib\Arrays**
 
 flatMap combines the flattenByN function and array map. Allowing each element to be run through the map function, as it is flattened.
@@ -367,12 +372,15 @@ Best used with arrays of simple data, using pipes or function composition to cre
 ```php 
 <?php 
 /**
+ * ( A -> B ) -> Int|Null  -> ( Array[][A] -> Array[B] )
+ *
  * @param callable $function The function to map the element. (Will no be called if resolves to array)
  * @param int|null $n Depth of nodes to flatten. If null will flatten to n
  * @return callable{
- * @annoation : ( (array -> array) -> int|null ) -> ( array -> array )
  */
 function flatMap(callable $function, ?int $n = null): callable
+{
+    return function (array $array) use ($n, $function): array 
 
 // Imagine this is a list of term ids for a various taxonomies, for each post.
 $categories = [

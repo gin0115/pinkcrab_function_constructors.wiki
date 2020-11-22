@@ -17,6 +17,7 @@ ___
 | **filterOr()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
 | **filterAnd()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( ...(A -> Bool) ) ->  ( Array[A⎮B] -> Array[A⎮Empty] ) |
 | **filterFirst()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
+| **filterLast()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
