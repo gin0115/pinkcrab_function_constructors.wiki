@@ -13,4 +13,10 @@ ___
 | **head()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
 | **tail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
 | **toString()**           | [Access](Strings/Array_Access)                 |                      String|Null -> ( Array[A] -> String ) |
+| **filter()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A|B] -> Array[A|Empty] ) |
+| **filterOr()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[Ab] -> Array[A|null] ) |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 
+## filterOr() :
