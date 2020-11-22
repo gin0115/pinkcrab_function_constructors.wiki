@@ -1,4 +1,9 @@
-# Arrays: General Functions
+| []()  |   |
+|:------:|-------:|
+| **Arrays : Access** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Composition](../Composition) : [Function Index](../Index) |
+
+**Arrays** \> [Access](Array_Access) : [Filter & Map](Array_Filter_Map) : [Operations](Array_Operations)
+___
 
 A selection of general functions for working with arrays.
 ___

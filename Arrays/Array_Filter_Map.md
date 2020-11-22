@@ -1,4 +1,9 @@
-# Arrays: Filter & Map
+| []()  |   |
+|:------:|-------:|
+| **Arrays : Filter & Map** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Composition](../Composition) : [Function Index](../Index) |
+
+**Arrays** \> [Access](Array_Access) : [Filter & Map](Array_Filter_Map) : [Operations](Array_Operations)
+___
 
 Map and Filter are the most common functional patterns that can be done in most programming language. While PHP's array_filter and array_map are very flexible, they can get long winded if you want to allow various options.
 ___
