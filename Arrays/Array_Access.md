@@ -46,7 +46,7 @@ print_r( $addToMe(0) ); //  [0,1,2,3,4,5,6]
 
 ```
 ___
-## pushTail() : array[a] -> ( b -> array[a,b] )
+## pushTail() : Array[A] -> ( B -> Array[B,A] )
 **Lib\Arrays**
 
 Pushes an item to the tail(end) of an array.
@@ -83,7 +83,7 @@ print_r( $addToMe(8) ); //  [2,3,4,5,6,7,8]
 
 ```
 ___
-## head() : array[a,b] -> a|null
+## head() : Array -> A|Null
 **Lib\Arrays**
 
 Takes the first value from an array, doesnt alter the intial array.
@@ -91,7 +91,7 @@ Takes the first value from an array, doesnt alter the intial array.
 ```php 
 <?php 
 /**
- * Array -> A
+ * Array -> A|Null
  *
  * @param array $array The array.
  * @return mixed Will return the first value is array is not empty, else null.
@@ -109,7 +109,7 @@ print_r( Arr\head($nums) ); //  2
 print_r( Arr\head([]) ); //  null
 ```
 ___
-## tail() : array[a,b] -> a|null
+## tail() : Array -> A|Null
 **Lib\Arrays**
 
 Takes the first value from an array, doesnt alter the intial array.
@@ -117,7 +117,7 @@ Takes the first value from an array, doesnt alter the intial array.
 ```php 
 <?php 
 /**
- * Array -> A
+ * Array -> A|Null
  *
  * @param array $array The array.
  * @return mixed Will return the last value is array is not empty, else null.

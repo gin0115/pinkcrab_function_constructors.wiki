@@ -8,21 +8,25 @@ ___
 
 | Function                   | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
-| **pushHead()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
-| **pushTail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
-| **head()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A⎮Null |
-| **tail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A⎮Null |
-| **toString()**           | [Access](Strings/Array_Access)                 |                      String⎮Null -> ( Array[A] -> String ) |
-| **filter()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
-| **filterOr()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
-| **filterAnd()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( ...(A -> Bool) ) ->  ( Array[A⎮B] -> Array[A⎮Empty] ) |
-| **filterFirst()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
-| **filterLast()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
-| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
+| **pushHead()**           | [Access](Arrays/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
+| **pushTail()**           | [Access](Arrays/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
+| **head()**           | [Access](Arrays/Array_Access)                 |                      Array[A] -> A⎮Null |
+| **tail()**           | [Access](Arrays/Array_Access)                 |                      Array[A] -> A⎮Null |
+| **toString()**           | [Access](Arrays/Array_Access)                 |                      String⎮Null -> ( Array[A] -> String ) |
+| **filter()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
+| **filterOr()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
+| **filterAnd()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( ...(A -> Bool) ) ->  ( Array[A⎮B] -> Array[A⎮Empty] ) |
+| **filterFirst()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
+| **filterLast()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
+| **filterMap()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( A -> B ) -> ( Array[A|B] -> [B|Empty] ) |
+| **map()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                       ( A -> B ) -> ( Array[A] -> Array[B] ) |
+| **mapKey()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> B ) -> ( Array[A] -> Array[A] ) |
+| **mapWith()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> Array[B] ) -> ...B  -> ( Array[A] -> Array[AB] ) |
+| **flatMap()**           | [Filter & Map](Arrays/Array_Filter_Map)                 |                      ( A -> B ) -> Int|Null  -> ( Array[][A] -> Array[B] ) |
+| **groupBy()**           | [Operations](Arrays/Array_Operations)                 |                      ( A -> STRING ) -> ( Array[A] -> Array[A] ) |
+| **chunk()**           | [Operations](Arrays/Array_Operations)                 |                      Int -> Bool  -> ( Array[A] -> Array[][A] ) |
+| **xx()**           | [Operations](Arrays/Array_Operations)                 |                      xx |
+| **xx()**           | [Operations](Arrays/Array_Operations)                 |                      xx |
+| **xx()**           | [Operations](Arrays/Array_Operations)                 |                      xx |
 
- () : ( A -> Bool ) -> ( Array[A|B] -> A|Null )
+chunk() : Int -> Bool  -> ( Array[A] -> Array[][A] )

@@ -379,7 +379,10 @@ Best used with arrays of simple data, using pipes or function composition to cre
  * @return callable{
  */
 function flatMap(callable $function, ?int $n = null): callable
-{
+    /**
+     * @param array $array
+     * @return array
+     */
     return function (array $array) use ($n, $function): array 
 
 // Imagine this is a list of term ids for a various taxonomies, for each post.
