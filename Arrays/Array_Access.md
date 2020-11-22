@@ -91,9 +91,10 @@ Takes the first value from an array, doesnt alter the intial array.
 ```php 
 <?php 
 /**
+ * Array -> A
+ *
  * @param array $array The array.
  * @return mixed Will return the first value is array is not empty, else null.
- * @annotaion: array -> a
  */
 function head(array $array): mixed
 
@@ -116,9 +117,10 @@ Takes the first value from an array, doesnt alter the intial array.
 ```php 
 <?php 
 /**
+ * Array -> A
+ *
  * @param array $array The array.
  * @return mixed Will return the last value is array is not empty, else null.
- * @annotaion: array -> a
  */
 function tail(array $array): mixed
 
@@ -133,7 +135,7 @@ print_r( Arr\tail($nums) ); //  6
 print_r( Arr\tail([]) ); //  null
 ```
 ___
-## toString() : String|Null -> ( Array[String] -> String )
+## toString() : String|Null -> ( Array[A] -> String )
 **Lib\Arrays**
 
 Creates a function for concatinating an array with a predefined glue. Uses join(), so none string values are cast to string as normal.
@@ -141,14 +143,12 @@ Creates a function for concatinating an array with a predefined glue. Uses join(
 ```php 
 <?php 
 /**
- * String|Null -> ( Array[String] -> String )
+ * String|Null -> ( Array[A] -> String )
  *
  * @param string|null $glue The string to join each element. If null, will be no seperation between elements.
  * @return callable
- *
  */
 function toString(?string $glue = null): callable
-{
     /**
      * @param array $array Array join
      * @return string.
@@ -164,8 +164,8 @@ $source = [ 'hi', 'there', 'how', 'are', 'you', 3, 12.7, true, null ];
 
 // Create 2 different formats
 $noSpacing = Arr\toString();
-print_r( $noSpacing($source) ); // hitherehowareyou312.71
+print( $noSpacing($source) ); // hitherehowareyou312.71
 
 $withSpacing = Arr\toString(' ');
-print_r( $withSpacing($source) ); // hi there how are you 3 12.7 1 
+print( $withSpacing($source) ); // hi there how are you 3 12.7 1 
 ```

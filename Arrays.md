@@ -8,5 +8,9 @@ ___
 
 | Function                   | Section                                             |                                          Annotation |
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
-| **addSlashes()**           | [Formatting](Strings/Formatting)                 |                      String -> ( String -> String ) |
+| **pushHead()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
+| **pushTail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
+| **head()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
+| **tail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
+| **toString()**           | [Access](Strings/Array_Access)                 |                      String|Null -> ( Array[A] -> String ) |
 

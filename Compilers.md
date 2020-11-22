@@ -8,7 +8,7 @@ We have a range of functions which can be used to compile arrays, string, accumu
 These all work on the same premise, you start by inserting your initial value. You can then either add a new element or recall the current contents.
 If nothing OR null is passed into the callable, it will return the contents. False is treated as false and doesn't return the contents.
 
-## arrayCompiler() : ( array -> ( a|null ) ) -> ( a|null )|array[a]
+## arrayCompiler() : Array -> ( A|Null ) -> ( A|Null )|Array[A]
 **Lib\Arrays**
 
 Can be used with values of any type, apart from null.
@@ -16,14 +16,12 @@ Can be used with values of any type, apart from null.
 ```php 
 <?php 
 /**
- * Compiles an array if a value is passed.
- * Returns the array if nothing passed.
+ * Array -> ( A|Null ) -> ( A|Null )|Array[A]
  *
- * @param array $initial Sets up the inner value.
+ * @param array $inital Sets up the inner value.
  * @return callable
- * @annotation : ( array -> ( a|null ) ) -> ( a|null )|array[a]
  */
-function arrayCompiler(array $initial = []): callable
+function arrayCompiler(array $inital = []): callable
 {
     /**
      * @param mixed $value Adds value to inner array if value set, else returns.
@@ -44,7 +42,7 @@ print_r($arrayCompiler()); // ['First', 'Second', 'Third', 4, [5], true]
 
 ```
 
-## arrayCompilerTyped() : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
+## arrayCompilerTyped() : ( A -> Bool ) -> Array ->  ( A|Null ) ->  ( A|Null )|Array[A]
 **Lib\Arrays**
 
 Works like the regular arrayCompiler but requires an additions validator function to be passed in. This needs to be a simple **( (a)->bool )** callable, like 'is_string' or 'is_bool'
@@ -52,14 +50,13 @@ Works like the regular arrayCompiler but requires an additions validator functio
 ```php 
 <?php 
 /**
- * Compiles an array if a value is passed.
- * Returns the array if nothing passed.
+ * ( A -> Bool ) -> Array ->  ( A|Null ) ->  ( A|Null )|Array[A]
  *
- * @param array $inital Sets up the inner value.
+ * @param callable $validator (mixed->bool)
+ * @param array $inital The intial data to start with
  * @return callable
- * @annotation : ( ( a -> bool ) -> array -> ( a|null ) ) -> ( a|null )|array[a]
  */
-function arrayCompilerTyped(callable $validator, array $initial = []): callable
+function arrayCompilerTyped(callable $validator, array $inital = []): callable
 {
     /**
      * @param mixed $value Adds value to inner array if value set, else returns.
