@@ -1,6 +1,6 @@
 | []()  |   |
 |:------:|-------:|
-| **Strings : Contains & Replace** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Annotations](../Annoations) : [Function Index](../Index) |
+| **Strings : Contains & Replace** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Composition](../Composition) : [Function Index](../Index) |
 
 **Strings** \> [Formatting](Formatting) : [Contains & Replace](Contains_Replace) : [Split & Concatinate](Split_Concatinate) : [Sub Strings](Sub_Strings) 
 ___

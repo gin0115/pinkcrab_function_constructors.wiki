@@ -1,10 +1,9 @@
 | []()  |   |
 |:------:|-------:|
-| **PinkCrab::Function Constructors** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Annotations](../Annoations) : [Function Index](../Index) |
+| **Strings : SubStrings** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Composition](../Composition) : [Function Index](../Index) |
 
 **Strings** \> [Formatting](Formatting) : [Contains & Replace](Contains_Replace) : [Split & Concatinate](Split_Concatinate) : [Sub Strings](Sub_Strings) 
 ___
-# Strings : SubStrings
 
 ## replaceSubString() : String -> Int -> Int|Null -> ( String -> String )
 **Lib\Strings**
