@@ -30,5 +30,5 @@ ___
 | **replaceRecursive()**           | [Operations](Arrays/Array_Operations)                 |                      ...Array[B] -> ( Array[A] -> Array[A⎮B] ) |
 | **sumWhere()**           | [Operations](Arrays/Array_Operations)                 |                      ( A -> Int|Float ) -> ( Array[A] -> Int|Float ) |
 | **tail()**           | [Access](Arrays/Array_Access)                 |                      Array[A] -> A⎮Null |
-| **toObjectg()**           | [Access](Arrays/Array_Access)                 |                      A -> ( Array[B] -> A[B] ) |
+| **toObject()**           | [Access](Arrays/Array_Access)                 |                      A -> ( Array[B] -> A[B] ) |
 | **toString()**           | [Access](Arrays/Array_Access)                 |                      String⎮Null -> ( Array[A] -> String ) |
