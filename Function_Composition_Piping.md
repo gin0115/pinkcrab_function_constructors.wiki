@@ -15,9 +15,10 @@ When using just compose(), there is no checks made of the values being passed th
 ```php 
 <?php 
 /**
+ * (...(A -> B)) -> ( A -> B )
+ *
  * @param callable ...$callables
  * @return callable
- * @annotaion: (...(a -> b)) -> ( a -> b )
  */
 function compose(callable ...$callables): callable
     /**

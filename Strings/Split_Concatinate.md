@@ -1,6 +1,9 @@
-# Strings : Split & Concatinate
+| []()  |   |
+|:------:|-------:|
+| **Strings : Split & Concatinate** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Annotations](../Annoations) : [Function Index](../Index) |
 
-[Home](../Home) > **[Strings](../Strings)** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
+**Strings** \> [Formatting](Formatting) : [Contains & Replace](Contains_Replace) : [Split & Concatinate](Split_Concatinate) : [Sub Strings](Sub_Strings) 
+___
 
 ___
 ## prepend() : String -> ( String -> String )

@@ -1,7 +1,8 @@
-# Strings : Contains & Replace
+| []()  |   |
+|:------:|-------:|
+| **Strings : Contains & Replace** | [Home](../Home) : [Arrays](../Arrays) : [Strings](../Strings) : [Numbers](../Numbers) : [Annotations](../Annoations) : [Function Index](../Index) |
 
-[Home](../Home) > **[Strings](../Strings)** > [Formatting](Formatting) | [Contains & Replace](Contains_Replace) | [Split & Concatinate](Split_Concatinate) | [Sub Strings](Sub_Strings)
-
+**Strings** \> [Formatting](Formatting) : [Contains & Replace](Contains_Replace) : [Split & Concatinate](Split_Concatinate) : [Sub Strings](Sub_Strings) 
 ___
 ## findToReplace() : string -> ( string ) -> ( string -> string )
 **Lib\Strings**
