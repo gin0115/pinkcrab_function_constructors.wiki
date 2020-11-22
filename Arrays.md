@@ -10,13 +10,18 @@ ___
 | -------------------------- | ------------------------------------------------ | --------------------------------------------------:|
 | **pushHead()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
 | **pushTail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> ( B -> Array[B,A] ) |
-| **head()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
-| **tail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A|Null |
+| **head()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A⎮Null |
+| **tail()**           | [Access](Strings/Array_Access)                 |                      Array[A] -> A⎮Null |
 | **toString()**           | [Access](Strings/Array_Access)                 |                      String|Null -> ( Array[A] -> String ) |
-| **filter()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A|B] -> Array[A|Empty] ) |
-| **filterOr()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[Ab] -> Array[A|null] ) |
+| **filter()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> Array[A⎮Empty] ) |
+| **filterOr()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                       ( ...(A -> Bool) ) -> ( Array[Ab] -> Array[A⎮null] ) |
+| **filterAnd()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( ...(A -> Bool) ) ->  ( Array[Ab] -> Array[A⎮null] ) |
+| **filterFirst()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      ( A -> Bool ) -> ( Array[A⎮B] -> A⎮Null ) |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
+| **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 | **xx()**           | [Filter & Map](Strings/Array_Filter_Map)                 |                      xx |
 
-## filterOr() :
+ () : ( A -> Bool ) -> ( Array[A|B] -> A|Null )
