@@ -26,7 +26,7 @@ $smithOrJones =
     , Str\contains('Jones')
     )
     ($names);
-print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
+print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"] 
 
 ```
 ## Pages
