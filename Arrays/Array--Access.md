@@ -2,7 +2,7 @@
 |:------:|-------:|
 | **Arrays : Access** | [Home](../Home) • [Arrays](../Arrays) • [Strings](../Strings) • [Numbers](../Numbers) • [Composition](../Composition) • [Comparisons](../Comparisons) • [Function Index](../Index) |
 
-**Arrays** \> [Access](Array_Access) : [Filter & Map](Array_Filter_Map) : [Operations](Array_Operations)
+**Arrays** \> [Access](Array--Access) : [Filter & Map](Array--Filter_Map) : [Operations](Array--Operations)
 ___
 
 A selection of general functions for working with arrays.
