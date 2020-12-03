@@ -1,6 +1,6 @@
 | []()  |   |
 |:------:|-------:|
-| **Arrays : Access** | [Home](../Home) • [Arrays](wiki/Arrays) • [Strings](../Strings) • [Numbers](../Numbers) • [Composition](../Composition) • [Comparisons](../Comparisons) • [Function Index](../Index) |
+| **Arrays : Access** | [Home](wiki/Home) • [Arrays](wiki/Arrays) • [Strings](wiki/Strings) • [Numbers](wiki/Numbers) • [Composition](wiki/Composition) • [Comparisons](wiki/Comparisons) • [Function Index](wiki/Index) |
 
 **Arrays** \> [Access](Array--Access) : [Filter & Map](Array--Filter_Map) : [Operations](Array--Operations)
 ___
