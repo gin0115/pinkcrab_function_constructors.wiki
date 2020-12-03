@@ -33,7 +33,7 @@ print_r($smithOrJones); //  ["James Smith", "Betty Jones", "Rebecca Smith"]
 * [Annoations](Annotations)
 * [Compilers](Compilers)
 * [Composition & Piping](Function_Composition_Piping)
-* [Array | Access](Arrays/Array--Access)
+* [Array | Access](Array--Access)
 * [Array | Filter/Map](Arrays/Array--Filter_Map)
 * [Array | Operations](Arrays/Array--Operations)
 * [Strings](Strings)
