@@ -1,27 +1,19 @@
-| []()  |   |
-|:------:|-------:|
-| **Arrays : Access** | [Home](wiki/Home) • [Arrays](wiki/Arrays) • [Strings](wiki/Strings) • [Numbers](wiki/Numbers) • [Composition](wiki/Composition) • [Comparisons](wiki/Comparisons) • [Function Index](wiki/Index) |
-
-**Arrays** \> [Access](Array--Access) : [Filter & Map](Array--Filter_Map) : [Operations](Array--Operations)
 ___
 
 A selection of general functions for working with arrays.
 ___
-## pushHead() : Array[A] -> ( B -> Array[B,A] )
+## pushHead()
 **Lib\Arrays**
 
-Pushes an item to the head(start) of an array.
+Creates a function which can be used to add and item to the start of the array.
 
 ```php 
 <?php 
 /**
- *  Array[A] -> ( B -> Array[B,A] )
- *
  * @param array $array
- * @return callable
- * @annotaion: 
+ * @return Closure(mixed):mixed[]
  */
-function pushHead(array $array): callable
+function pushHead(array $array): Closure
 {
     /**
      * @param mixed $value Adds value end of an array.
@@ -38,7 +30,7 @@ $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
 $nums = Arr\pushHead($nums)(1);
-print_r($nums); //  [1,2,3,4,5,6]
+print_r($nums); //  [1,2,3,4,5,j6]
 
 // Or as a custom function.
 $addToMe = Arr\pushHead($nums);
