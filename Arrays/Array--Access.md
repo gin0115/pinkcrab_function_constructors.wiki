@@ -3,21 +3,20 @@ ___
 A selection of general functions for working with arrays.
 ___
 ## pushHead()
-**Lib\Arrays**
 
 Creates a function which can be used to add and item to the start of the array.
 
 ```php 
 <?php 
 /**
- * @param array $array
+ * @param mixed[] $array
  * @return Closure(mixed):mixed[]
  */
 function pushHead(array $array): Closure
 {
     /**
      * @param mixed $value Adds value end of an array.
-     * @return array New array with value on tail.
+     * @return mixed[] New array with value on tail.
      */
     return function ($value) use ($array): array
 
@@ -37,23 +36,20 @@ print_r( $addToMe(0) ); //  [0,1,2,3,4,5,6]
 
 ```
 ___
-## pushTail() : Array[A] -> ( B -> Array[B,A] )
-**Lib\Arrays**
+## pushTail()
 
 Pushes an item to the tail(end) of an array.
 
 ```php 
 <?php 
 /** 
- *  Array[A] -> ( B -> Array[B,A] )
- *
- * @param array $array
- * @return callable
+ * @param mixed[] $array
+ * @return Closure(mixed):mixed[]
  */
 function pushTail(array $array): callable
     /**
      * @param mixed $value Adds value start of array.
-     * @return array New array with value on head.
+     * @return mixed[] New array with value on head.
      */
     return function ($value) use ($array): array
 
