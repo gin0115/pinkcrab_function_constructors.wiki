@@ -1,4 +1,4 @@
-# Array Access Methods___
+# Array Access Methods
 
 A selection of general functions for working with arrays.
 ___
