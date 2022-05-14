@@ -25,7 +25,6 @@ function pushHead(array $array): Closure
 Example.
 
 ```php 
-<?php
 $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
