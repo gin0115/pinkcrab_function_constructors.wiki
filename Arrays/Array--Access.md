@@ -7,7 +7,6 @@ ___
 Creates a function which can be used to add and item to the start of the array.
 
 ```php 
-<?php 
 /**
  * @param mixed[] $array
  * @return Closure(mixed):mixed[]
@@ -41,7 +40,6 @@ ___
 Pushes an item to the tail(end) of an array.
 
 ```php 
-<?php 
 /** 
  * @param mixed[] $array
  * @return Closure(mixed):mixed[]
@@ -57,7 +55,6 @@ function pushTail(array $array): callable
 Example.
 
 ```php 
-<?php
 $nums = [2,3,4,5,6];
 
 // This can either be used via currying.
@@ -70,16 +67,12 @@ print_r( $addToMe(8) ); //  [2,3,4,5,6,7,8]
 
 ```
 ___
-## head() : Array -> A|Null
-**Lib\Arrays**
+## head()
 
-Takes the first value from an array, doesnt alter the intial array.
+Takes the first value from an array, doesn't alter the inital array.
 
 ```php 
-<?php 
 /**
- * Array -> A|Null
- *
  * @param array $array The array.
  * @return mixed Will return the first value is array is not empty, else null.
  */
@@ -89,23 +82,18 @@ function head(array $array): mixed
 Example.
 
 ```php 
-<?php
 $nums = [2,3,4,5,6];
 print_r( Arr\head($nums) ); //  2
 
 print_r( Arr\head([]) ); //  null
 ```
 ___
-## tail() : Array -> A|Null
-**Lib\Arrays**
+## tail() 
 
 Takes the first value from an array, doesnt alter the intial array.
 
 ```php 
-<?php 
 /**
- * Array -> A|Null
- *
  * @param array $array The array.
  * @return mixed Will return the last value is array is not empty, else null.
  */
@@ -115,20 +103,17 @@ function tail(array $array): mixed
 Example.
 
 ```php 
-<?php
 $nums = [2,3,4,5,6];
 print_r( Arr\tail($nums) ); //  6
 
 print_r( Arr\tail([]) ); //  null
 ```
 ___
-## toString() : String|Null -> ( Array[A] -> String )
-**Lib\Arrays**
+## toString()
 
-Creates a function for concatinating an array with a predefined glue. Uses join(), so none string values are cast to string as normal.
+Creates a function for concatenating an array with a predefined glue. Uses join(), so none string values are cast to string as normal.
 
 ```php 
-<?php 
 /**
  * String|Null -> ( Array[A] -> String )
  *
