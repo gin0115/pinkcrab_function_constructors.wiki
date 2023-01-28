@@ -1,21 +1,11 @@
 ## pushHead()
 
-### Namespace: `PinkCrab\FunctionConstructors\Arrays`
+> Namespace: `PinkCrab\FunctionConstructors\Arrays`
 
 ## Description
 
 Creates a Closure using an array which can then be used to push a value to the head of the array.
 
-***
-## Syntax
-
-```php
-/**
- * @param array<int|string, mixed> $array
- * @return Closure(mixed):array<int|string, mixed>
- */
-function pushHead(array $array): Closure
-```
 ***
 ## Parameters
 

@@ -1,7 +1,7 @@
 ## UNDER CONSTRUCTION
 
 Arrays
-* [pushHead](Functions/Arrays/Functions--Arrays--pushHead)
+* [pushHead](Functions/Functions--Arrays--pushHead)
 
 
 
